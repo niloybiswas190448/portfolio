@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niloy Biswas · Urban Planner &amp; GeoAI Researcher</title>
+<meta name="description" content="Niloy Biswas, Urban Planner and GeoAI Researcher specialized in climate resilience and spatial analytics. Remote sensing, multi-sensor fusion, and deep learning for resilient cities.">
+
+<!-- Fonts: Fraunces (display serif) + Inter (body) + IBM Plex Mono (coordinates / data labels) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT: '#0f172a', 50:'#f5f7fa', 100:'#e4e9f0' },
+          teal: { DEFAULT: '#0d9488', light: '#14b8a6', dark: '#0f766e' },
+          canvas: '#f8fafc',
+          ink: '#334155',
+          inkmute: '#64748b',
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'serif'],
+          body: ['"Inter"', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --navy:#0f172a;
+    --teal:#0d9488;
+    --teal-light:#14b8a6;
+    --canvas:#f8fafc;
+    --ink:#334155;
+  }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--canvas); color:var(--ink); font-family:'Inter',sans-serif; }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- Gradient display text ---------- */
+  .grad-text{
+    background:linear-gradient(100deg,#0f172a 0%,#0d9488 55%,#14b8a6 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  /* ---------- Section eyebrow (map-legend style label) ---------- */
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem; letter-spacing:.18em; font-weight:500;
+    color:var(--teal-dark,#0f766e); text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:.6rem;
+  }
+  .eyebrow::before{
+    content:''; display:inline-block; width:26px; height:1px; background:var(--teal);
+  }
+
+  /* ---------- Coordinate readout ---------- */
+  .coord{
+    font-family:'IBM Plex Mono',monospace; letter-spacing:.05em;
+  }
+
+  /* ---------- Fade / slide up on scroll ---------- */
+  .reveal{
+    opacity:0; transform:translateY(28px);
+    transition:opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-stagger > * { transition-delay: calc(var(--i, 0) * 90ms); }
+
+  /* ---------- Card lift ---------- */
+  .lift{
+    transition: transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s cubic-bezier(.22,.61,.36,1), border-color .45s ease;
+  }
+  .lift:hover{
+    transform:translateY(-6px);
+    box-shadow:0 24px 48px -20px rgba(15,23,42,0.28);
+    border-color:rgba(13,148,136,0.35);
+  }
+
+  /* ---------- Image zoom on hover ---------- */
+  .zoom-wrap{ overflow:hidden; }
+  .zoom-wrap img{ transition:transform .7s cubic-bezier(.22,.61,.36,1); }
+  .zoom-wrap:hover img{ transform:scale(1.08); }
+
+  /* ---------- Nav ---------- */
+  #navbar{
+    transition:background-color .4s ease, box-shadow .4s ease, border-color .4s ease, backdrop-filter .4s ease;
+  }
+  #navbar.scrolled{
+    background-color:rgba(248,250,252,0.82);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(15,23,42,0.06);
+    border-color:transparent;
+  }
+  .navlink{ position:relative; color:#475569; }
+  .navlink::after{
+    content:''; position:absolute; left:0; right:0; bottom:-6px; height:2px;
+    background:var(--teal); transform:scaleX(0); transform-origin:left;
+    transition:transform .35s cubic-bezier(.22,.61,.36,1);
+  }
+  .navlink:hover{ color:#0f172a; }
+  .navlink:hover::after{ transform:scaleX(1); }
+  .navlink.active{ color:#0f172a; font-weight:600; }
+  .navlink.active::after{ transform:scaleX(1); }
+
+  /* ---------- Hero graticule + scanline (signature motif) ---------- */
+  .graticule{
+    background-image:
+      linear-gradient(rgba(15,23,42,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,23,42,0.055) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse at 60% 30%, black 10%, transparent 72%);
+    -webkit-mask-image:radial-gradient(ellipse at 60% 30%, black 10%, transparent 72%);
+  }
+  .scanline{
+    position:absolute; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(13,148,136,0.9), transparent);
+    animation:scan 7s linear infinite;
+    box-shadow:0 0 18px 1px rgba(13,148,136,0.5);
+  }
+  @keyframes scan{
+    0%{ top:6%; opacity:0; }
+    8%{ opacity:1; }
+    92%{ opacity:1; }
+    100%{ top:96%; opacity:0; }
+  }
+
+  /* ---------- Pills ---------- */
+  .pill{
+    transition:transform .3s cubic-bezier(.22,.61,.36,1), background-color .3s ease, color .3s ease, border-color .3s ease;
+  }
+  .pill:hover{
+    transform:translateY(-3px);
+    background-color:#0f172a; color:#f8fafc; border-color:#0f172a;
+  }
+
+  /* ---------- Status badges ---------- */
+  .badge-pub{ background:rgba(13,148,136,0.1); color:#0f766e; border:1px solid rgba(13,148,136,0.25); }
+  .badge-rev{ background:rgba(15,23,42,0.06); color:#334155; border:1px solid rgba(15,23,42,0.14); }
+  .badge-conf{ background:rgba(15,23,42,0.04); color:#475569; border:1px solid rgba(15,23,42,0.1); }
+
+  /* ---------- Mobile menu ---------- */
+  #mobileMenu{ max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.22,.61,.36,1); }
+  #mobileMenu.open{ max-height:520px; }
+
+  /* Focus visibility for accessibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal); outline-offset:3px; border-radius:2px;
+  }
+
+  ::selection{ background:rgba(13,148,136,.22); color:#0f172a; }
+
+  /* ---------- Scroll progress bar ---------- */
+  #progressBar{
+    position:fixed; top:0; left:0; height:3px; width:0%; z-index:70;
+    background:linear-gradient(90deg,var(--teal),#5eead4);
+    box-shadow:0 0 10px rgba(13,148,136,0.6);
+    transition:width .12s linear;
+  }
+
+  /* ---------- Back to top ---------- */
+  #toTop{
+    position:fixed; right:22px; bottom:22px; z-index:60;
+    width:46px; height:46px; border-radius:9999px;
+    background:#0f172a; color:#f8fafc;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transform:translateY(10px) scale(.9);
+    transition:opacity .35s ease, transform .35s cubic-bezier(.22,.61,.36,1), background-color .3s ease;
+    box-shadow:0 14px 30px -10px rgba(15,23,42,0.45);
+  }
+  #toTop.show{ opacity:1; pointer-events:auto; transform:translateY(0) scale(1); }
+  #toTop:hover{ background:var(--teal); }
+
+  /* ---------- Wave / curve section dividers ---------- */
+  .curve-edge{ position:absolute; left:0; right:0; height:80px; pointer-events:none; line-height:0; }
+  .curve-edge svg{ width:100%; height:100%; display:block; }
+  .curve-top{ top:-1px; transform:scaleY(-1); }
+  .curve-bottom{ bottom:-1px; }
+
+  /* ---------- Hero scroll cue ---------- */
+  .scroll-cue{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    animation:cueFloat 2.6s ease-in-out infinite;
+  }
+  @keyframes cueFloat{
+    0%,100%{ transform:translateY(0); opacity:.55; }
+    50%{ transform:translateY(8px); opacity:1; }
+  }
+
+  /* ---------- Tilt cards ---------- */
+  .tilt{ transform-style:preserve-3d; will-change:transform; }
+  .tilt-inner{ transform:translateZ(30px); }
+
+  /* ---------- Video embed frame ---------- */
+  .video-frame{
+    aspect-ratio:9/12; background:#0b1220;
+  }
+  @media (min-width:1024px){
+    .video-frame{ aspect-ratio:4/5; }
+  }
+</style>
+</head>
+
+<body class="antialiased">
+
+<div id="progressBar" aria-hidden="true"></div>
+
+<!-- ============================================================ -->
+<!-- NAVBAR                                                        -->
+<!-- ============================================================ -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 border-b border-transparent">
+  <nav class="max-w-6xl mx-auto px-6 lg:px-8 flex items-center justify-between h-[72px]">
+    <a href="#home" class="font-display font-semibold text-lg text-navy tracking-tight">
+      Niloy <span class="text-teal">Biswas</span>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-9 font-body text-[14.5px]">
+      <li><a href="#about" class="navlink pb-1">About</a></li>
+      <li><a href="#interests" class="navlink pb-1">Interests</a></li>
+      <li><a href="#education" class="navlink pb-1">Education</a></li>
+      <li><a href="#projects" class="navlink pb-1">Projects</a></li>
+      <li><a href="#footage" class="navlink pb-1">Demos</a></li>
+      <li><a href="#publications" class="navlink pb-1">Publications</a></li>
+      <li><a href="#skills" class="navlink pb-1">Skills</a></li>
+      <li><a href="#contact" class="navlink pb-1">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-navy text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-teal transition-colors duration-300">
+      Get in touch
+    </a>
+
+    <!-- Hamburger -->
+    <button id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden flex flex-col gap-[5px] w-9 h-9 items-center justify-center">
+      <span class="block w-6 h-[2px] bg-navy transition-transform duration-300" id="barTop"></span>
+      <span class="block w-6 h-[2px] bg-navy transition-opacity duration-300" id="barMid"></span>
+      <span class="block w-6 h-[2px] bg-navy transition-transform duration-300" id="barBot"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="md:hidden bg-canvas/95 backdrop-blur border-t border-slate-200">
+    <ul class="flex flex-col px-6 py-4 gap-4 font-body text-[15px]">
+      <li><a href="#about" class="mobilelink block py-1">About</a></li>
+      <li><a href="#interests" class="mobilelink block py-1">Interests</a></li>
+      <li><a href="#education" class="mobilelink block py-1">Education</a></li>
+      <li><a href="#projects" class="mobilelink block py-1">Projects</a></li>
+      <li><a href="#footage" class="mobilelink block py-1">Demos</a></li>
+      <li><a href="#publications" class="mobilelink block py-1">Publications</a></li>
+      <li><a href="#skills" class="mobilelink block py-1">Skills</a></li>
+      <li><a href="#memberships" class="mobilelink block py-1">Memberships</a></li>
+      <li><a href="#contact" class="mobilelink block py-1 text-teal font-medium">Get in touch →</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- HERO                                                          -->
+<!-- ============================================================ -->
+<section id="home" class="relative pt-[72px] overflow-hidden">
+  <div class="absolute inset-0 graticule pointer-events-none"></div>
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <span class="scanline"></span>
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
+    <div>
+      <p class="coord text-[12.5px] text-teal-dark/80 mb-6">
+        <span class="text-teal font-semibold">22.8456° N, 89.5403° E</span>
+        <span class="text-inkmute">· Khulna, Bangladesh</span>
+      </p>
+
+      <h1 class="font-display font-semibold leading-[1.04] text-[2.6rem] sm:text-[3.4rem] lg:text-[3.9rem] text-navy tracking-tight">
+        Helping cities plan
+        <br>
+        for a <span class="grad-text italic">changing climate.</span>
+      </h1>
+
+      <p class="mt-7 text-lg text-ink/90 max-w-xl leading-relaxed">
+        I'm <strong class="text-navy font-semibold">Niloy Biswas</strong>, an urban planner and GeoAI researcher
+        turning satellite imagery, deep learning, and field survey data into decisions that keep Bangladesh's
+        coastal cities, and the people in them, safer as the climate changes.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#projects" class="inline-flex items-center gap-2 bg-navy hover:bg-teal text-white text-sm font-medium px-7 py-3.5 rounded-full transition-colors duration-300 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.55)]">
+          View Research
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 border border-navy/25 hover:border-teal hover:text-teal-dark text-navy text-sm font-medium px-7 py-3.5 rounded-full transition-colors duration-300">
+          Let's Collaborate
+        </a>
+      </div>
+
+      <div class="mt-14 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[13px] text-inkmute">
+        <div><span class="text-navy font-semibold text-base">7</span> Published Papers</div>
+        <div><span class="text-navy font-semibold text-base">5</span> Conference Papers</div>
+        <div><span class="text-navy font-semibold text-base">6+</span> Research Roles</div>
+      </div>
+    </div>
+
+    <div class="relative reveal in">
+      <div class="absolute -inset-4 lg:-inset-6 border border-teal/25 rounded-[2rem] -z-10"></div>
+      <div class="rounded-[1.75rem] overflow-hidden shadow-[0_30px_70px_-25px_rgba(15,23,42,0.45)] bg-navy zoom-wrap">
+        <!-- Replace with your professional photo -->
+        <img src="images/Niloy biswas.jpeg" alt="Portrait of Niloy Biswas" class="w-full h-[430px] object-cover" onerror="this.src='https://placehold.co/640x760/0f172a/f8fafc?text=Niloy+Biswas'">
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" aria-label="Scroll to About section" class="scroll-cue relative mx-auto mb-8 w-fit hidden sm:flex text-navy/40 hover:text-teal transition-colors duration-300">
+    <span class="font-mono text-[10px] tracking-widest uppercase">Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+</section>
+
+<!-- ============================================================ -->
+<!-- ABOUT                                                         -->
+<!-- ============================================================ -->
+<section id="about" class="py-28 border-t border-slate-200/70">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-14">
+      <div class="reveal">
+        <span class="eyebrow">About</span>
+        <h2 class="font-display font-semibold text-navy text-3xl sm:text-4xl mt-5 leading-tight">
+          A bit about <span class="italic text-teal-dark">how I got here.</span>
+        </h2>
+      </div>
+      <div class="reveal space-y-6 text-[1.05rem] leading-relaxed text-ink/90">
+        <p>
+          I hold a Master's and Bachelor's degree in Urban and Rural Planning from Khulna University, and I work
+          at the intersection of <strong class="text-navy">geospatial artificial intelligence</strong>, remote
+          sensing, and participatory planning. My research began with a deep learning tool for counting traffic
+          in Khulna's streets and has since grown into ensemble models that map landslide risk in the Chittagong
+          Hill Tracts, wildfire susceptibility in California, and the slow creep of land surface temperature
+          across Bangladesh's coast.
+        </p>
+        <p>
+          What ties this work together is a conviction that good planning needs both a satellite's view and a
+          household's testimony. Alongside model-building, I run stated-preference surveys with Dhaka commuters,
+          cluster housing stress across Khulna's wards, and sit with Sundarbans communities documenting how a
+          changing coastline is reshaping language and livelihood. I'm currently pursuing opportunities for
+          doctoral study, and I'm always glad to talk with researchers and practitioners working on climate
+          resilience, disaster risk reduction, or GeoAI.
+        </p>
+        <div class="grid sm:grid-cols-3 gap-5 pt-4">
+          <div class="border-l-2 border-teal pl-4">
+            <p class="font-display text-2xl text-navy font-semibold">3.59</p>
+            <p class="text-xs text-inkmute mt-1">MURP CGPA / 4.00</p>
+          </div>
+          <div class="border-l-2 border-teal pl-4">
+            <p class="font-display text-2xl text-navy font-semibold">400+</p>
+            <p class="text-xs text-inkmute mt-1">Commuters surveyed, Dhaka</p>
+          </div>
+          <div class="border-l-2 border-teal pl-4">
+            <p class="font-display text-2xl text-navy font-semibold">6.5</p>
+            <p class="text-xs text-inkmute mt-1">IELTS Overall Band</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- RESEARCH INTERESTS                                            -->
+<!-- ============================================================ -->
+<section id="interests" class="py-24 bg-navy relative overflow-hidden">
+  <div class="curve-edge curve-top" aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C360,100 1080,0 1440,60 L1440,100 L0,100 Z" fill="#f8fafc"/></svg></div>
+  <div class="absolute inset-0 graticule opacity-[0.14] pointer-events-none" style="filter:invert(1);"></div>
+  <div class="relative max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="reveal mb-12">
+      <span class="eyebrow text-teal-light">Research Interests</span>
+      <h2 class="font-display font-semibold text-white text-3xl sm:text-4xl mt-5">What I work on</h2>
+    </div>
+    <div class="reveal flex flex-wrap gap-3.5">
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">GeoAI &amp; Geospatial Artificial Intelligence</span>
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">Remote Sensing &amp; Multi-Sensor Fusion</span>
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">Land Surface Temperature Dynamics</span>
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">Urban Climate Resilience</span>
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">Disaster Risk Reduction</span>
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">Deep Learning for Environmental Monitoring</span>
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">Spatial Epidemiology</span>
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">Participatory Urban Planning</span>
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">Reinforcement Learning for Transportation</span>
+      <span class="pill cursor-default bg-white/[0.06] border border-white/15 text-white/90 text-sm px-5 py-2.5 rounded-full">Water Body Detection &amp; Blue Space Mapping</span>
+    </div>
+  </div>
+  <div class="curve-edge curve-bottom" aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C360,100 1080,0 1440,60 L1440,100 L0,100 Z" fill="#f8fafc"/></svg></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- EDUCATION & GRANTS                                            -->
+<!-- ============================================================ -->
+<section id="education" class="py-28">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="reveal mb-14 max-w-xl">
+      <span class="eyebrow">Education &amp; Grants</span>
+      <h2 class="font-display font-semibold text-navy text-3xl sm:text-4xl mt-5">Academic record</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Education column -->
+      <div class="reveal space-y-8">
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 lift">
+          <p class="font-mono text-xs text-teal-dark tracking-widest uppercase mb-3">Jan 2024 &ndash; Jan 2026</p>
+          <h3 class="font-display text-xl font-semibold text-navy">Master of Urban and Rural Planning (MURP)</h3>
+          <p class="text-sm text-inkmute mt-1">Khulna University, Bangladesh · CGPA 3.59 / 4.00</p>
+          <div class="mt-5 pt-5 border-t border-slate-100">
+            <p class="text-xs font-mono uppercase tracking-widest text-slate-400 mb-2">Thesis</p>
+            <p class="text-[15px] text-ink font-medium leading-snug">Modeling Social Welfare by Different Public Transport Modes in Dhaka City</p>
+            <p class="text-sm text-inkmute mt-2 leading-relaxed">Discrete choice modeling and stated-preference survey data evaluating equity, affordability, and accessibility of bus, metro rail, and informal transport for marginalized commuters in Dhaka.</p>
+            <p class="text-sm text-inkmute mt-3">Supervisor: <span class="text-navy">Prof. Md Ahsanul Kabir</span>, Urban &amp; Rural Planning, Khulna University</p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 lift">
+          <p class="font-mono text-xs text-teal-dark tracking-widest uppercase mb-3">Jan 2019 &ndash; Dec 2023</p>
+          <h3 class="font-display text-xl font-semibold text-navy">Bachelor of Urban and Rural Planning (BURP)</h3>
+          <p class="text-sm text-inkmute mt-1">Khulna University, Bangladesh </p>
+          <div class="mt-5 pt-5 border-t border-slate-100">
+            <p class="text-xs font-mono uppercase tracking-widest text-slate-400 mb-2">Dissertation</p>
+            <p class="text-[15px] text-ink font-medium leading-snug">Developing a Deep Learning-Based Traffic Detection Tool for Efficient Traffic Estimation in Khulna City</p>
+            <p class="text-sm text-inkmute mt-2 leading-relaxed">Designed and trained a YOLO + ResNet101 model for real-time vehicle detection, tracking, and urban mobility data extraction.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grant + quick facts column -->
+      <div class="reveal space-y-8">
+        <div class="bg-navy text-white rounded-2xl p-8 lift relative overflow-hidden">
+          <div class="absolute inset-0 graticule opacity-10" style="filter:invert(1);"></div>
+          <div class="relative">
+            <p class="font-mono text-xs text-teal-light tracking-widest uppercase mb-3">2025 · Competitive National Grant</p>
+            <h3 class="font-display text-xl font-semibold">UGC Research Grant</h3>
+            <p class="text-sm text-white/70 mt-1">University Grants Commission, Bangladesh</p>
+            <p class="text-[15px] text-white/85 mt-5 leading-relaxed">
+              Awarded to fund the Master's thesis project on social welfare and transport equity across public
+              transport modes in Dhaka City. It supported survey design, primary data collection from 400+
+              commuters, and discrete choice model development for fare policy analysis.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-8 lift">
+          <h3 class="font-display text-lg font-semibold text-navy mb-5">Languages &amp; proficiency</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-ink">Bengali</span>
+              <span class="text-inkmute font-mono text-xs">Native</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-ink">English</span>
+              <span class="text-inkmute font-mono text-xs">Professional Proficiency</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-ink">IELTS Overall</span>
+              <span class="text-inkmute font-mono text-xs">6.5 (L 6.5 · R 6.0 · S 6.5 · W 6.0)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SELECTED RESEARCH PROJECTS                                    -->
+<!-- ============================================================ -->
+<section id="projects" class="py-28 bg-white border-t border-slate-200/70">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="reveal mb-14 max-w-2xl">
+      <span class="eyebrow">Selected Research Projects</span>
+      <h2 class="font-display font-semibold text-navy text-3xl sm:text-4xl mt-5">A closer look at eight projects</h2>
+      <p class="text-ink/80 mt-4 leading-relaxed">Eight projects spanning disaster risk, climate monitoring, and transportation, each one pairing a modelling method with a real planning decision.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+      <!-- Project 1: Landslide -->
+      <article class="reveal lift bg-canvas border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+        <div class="zoom-wrap h-48">
+          <!-- Replace with landslide susceptibility map from portfolio -->
+          <img src="images/landslide.jpg" alt="Landslide susceptibility and road vulnerability map of the Chittagong Hill Tracts" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x420/0f172a/14b8a6?text=Landslide+Susceptibility+Map'">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="badge-pub text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full w-fit">Published 2026</span>
+          <h3 class="font-display text-lg font-semibold text-navy mt-4 leading-snug">Landslide Susceptibility &amp; Road Vulnerability, Chittagong Hill Tracts</h3>
+          <p class="text-sm text-ink/80 mt-2.5 leading-relaxed flex-1">Ensemble deep learning (CNN + DNN + LSTM) framework introducing a novel Road Vulnerability Index for infrastructure exposed to landslide hazard.</p>
+          <p class="text-xs font-mono text-inkmute mt-4">Geomatics, Natural Hazards and Risk</p>
+        </div>
+      </article>
+
+      <!-- Project 2: Wildfire -->
+      <article class="reveal lift bg-canvas border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+        <div class="zoom-wrap h-48">
+          <!-- Replace with wildfire susceptibility maps -->
+          <img src="images/wildfire.jpg" alt="Wildfire susceptibility ensemble prediction maps for California" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x420/0f172a/14b8a6?text=Wildfire+Susceptibility+Maps'">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="badge-pub text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full w-fit">Published 2025</span>
+          <h3 class="font-display text-lg font-semibold text-navy mt-4 leading-snug">Wildfire Dynamics: Deep vs. Machine Learning Ensembles, California</h3>
+          <p class="text-sm text-ink/80 mt-2.5 leading-relaxed flex-1">GeoAI-driven comparative analysis of ensemble deep and machine learning models for wildfire susceptibility prediction.</p>
+          <p class="text-xs font-mono text-inkmute mt-4">GeoMatics, Vol. 5(1)</p>
+        </div>
+      </article>
+
+      <!-- Project 3: Blue space -->
+      <article class="reveal lift bg-canvas border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+        <div class="zoom-wrap h-48">
+          <!-- Replace with blue space / water body detection map -->
+          <img src="images/blue space.jpg" alt="Multi-sensor fusion map of urban blue spaces and water bodies" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x420/0f172a/14b8a6?text=Blue+Space+Detection+Map'">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="badge-rev text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full w-fit">UGC-Funded · Research Associate</span>
+          <h3 class="font-display text-lg font-semibold text-navy mt-4 leading-snug">Multi-Sensor Fusion Blue Space Detection</h3>
+          <p class="text-sm text-ink/80 mt-2.5 leading-relaxed flex-1">Sentinel-2 and Landsat fusion pipeline with drone-based co-registration to map water bodies, wetlands, and canal networks at high resolution.</p>
+          <p class="text-xs font-mono text-inkmute mt-4">Khulna University · Apr–Dec 2025</p>
+        </div>
+      </article>
+
+      <!-- Project 4: LULC / LST -->
+      <article class="reveal lift bg-canvas border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+        <div class="zoom-wrap h-48">
+          <!-- Replace with LULC / land surface temperature map -->
+          <img src="images/lst.png" alt="Land use, land cover and land surface temperature map of coastal Bangladesh" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x420/0f172a/14b8a6?text=LULC+%26+LST+Map'">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="badge-rev text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full w-fit">Under Review</span>
+          <h3 class="font-display text-lg font-semibold text-navy mt-4 leading-snug">LULC Change &amp; Land Surface Temperature, Coastal Bangladesh</h3>
+          <p class="text-sm text-ink/80 mt-2.5 leading-relaxed flex-1">Deep learning classification integrated with Analytic Hierarchy Process (AHP) to quantify land cover contributions to LST escalation.</p>
+          <p class="text-xs font-mono text-inkmute mt-4">Environmental Monitoring and Assessment</p>
+        </div>
+      </article>
+
+      <!-- Project 5: Vehicle detection -->
+      <article class="reveal lift bg-canvas border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+        <div class="zoom-wrap h-48">
+          <!-- Replace with vehicle detection results (YOLO + ResNet101) -->
+          <img src="images/Vehicle detection.png" alt="YOLO and ResNet101 vehicle detection and tracking results" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x420/0f172a/14b8a6?text=Vehicle+Detection+%28YOLO%29'">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="badge-conf text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full w-fit">CEGIS · Sonagazi–Feni Master Plan</span>
+          <h3 class="font-display text-lg font-semibold text-navy mt-4 leading-snug">YOLO + ResNet101 Vehicle Detection &amp; Tracking</h3>
+          <p class="text-sm text-ink/80 mt-2.5 leading-relaxed flex-1">Real-time deep learning vehicle detection pipeline feeding traffic volume analysis and road network capacity assessment for national planning.</p>
+          <p class="text-xs font-mono text-inkmute mt-4">Center for Environmental &amp; GIS Services</p>
+        </div>
+      </article>
+
+      <!-- Project 6: Thesis -->
+      <article class="reveal lift bg-canvas border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+        <div class="zoom-wrap h-48">
+          <!-- Replace with transport equity / discrete choice model figure -->
+          <img src="images/Social walfare.png" alt="Discrete choice modeling results for public transport equity in Dhaka" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x420/0f172a/14b8a6?text=Transport+Equity+Model%2C+Dhaka'">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="badge-rev text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full w-fit">Master's Thesis · 2026</span>
+          <h3 class="font-display text-lg font-semibold text-navy mt-4 leading-snug">Modeling Social Welfare Across Public Transport Modes, Dhaka</h3>
+          <p class="text-sm text-ink/80 mt-2.5 leading-relaxed flex-1">Discrete choice and optimization modeling of bus, metro rail, and informal transport equity for marginalized commuters, funded by the UGC Research Grant.</p>
+          <p class="text-xs font-mono text-inkmute mt-4">Khulna University · Supervisor: Prof. Md Ahsanul Kabir</p>
+        </div>
+      </article>
+
+      <!-- Project 7: RSEI -->
+      <article class="reveal lift bg-canvas border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+        <div class="zoom-wrap h-48">
+          <!-- Replace with ecological index / RSEI map -->
+          <img src="images/ecological index.png" alt="Remote sensing ecological index map comparing 100 resilient and non-resilient South Asian cities" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/640x420/0f172a/14b8a6?text=Ecological+Index+%28RSEI%29+Map'">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="badge-pub text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full w-fit">Published 2026</span>
+          <h3 class="font-display text-lg font-semibold text-navy mt-4 leading-snug">Improved RSEI for Urban Sustainability, 100 South Asian Cities</h3>
+          <p class="text-sm text-ink/80 mt-2.5 leading-relaxed flex-1">Comparative ecological index monitoring resilient vs. non-resilient cities across South Asia to inform sustainability benchmarking.</p>
+          <p class="text-xs font-mono text-inkmute mt-4">Environmental Monitoring and Assessment</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FIELD FOOTAGE / VIDEO DEMOS                                   -->
+<!-- ============================================================ -->
+<section id="footage" class="py-28 bg-navy relative overflow-hidden">
+  <div class="curve-edge curve-top" aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C360,100 1080,0 1440,60 L1440,100 L0,100 Z" fill="#ffffff"/></svg></div>
+  <div class="absolute inset-0 graticule opacity-[0.14] pointer-events-none" style="filter:invert(1);"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="reveal mb-14 max-w-2xl">
+      <span class="eyebrow text-teal-light">Field Footage</span>
+      <h2 class="font-display font-semibold text-white text-3xl sm:text-4xl mt-5">A look at the models in action</h2>
+      <p class="text-white/65 mt-4 leading-relaxed">A few short clips of the detection pipelines above running on real streets, not just benchmark plots.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Video 1 -->
+      <article class="reveal lift tilt bg-white/[0.04] border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="video-frame w-full overflow-hidden bg-black">
+            <!-- Replace with your pothole detection (YOLOv11) demo video -->
+            <video class="w-full h-full object-cover" controls preload="none" poster="images/video-poster-pothole.jpg">
+              <source src="videos/pathole.mp4" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
+          </div>
+          <div class="p-5">
+            <span class="badge-conf text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border-white/15 text-white/80">Computer Vision · YOLOv11</span>
+            <h3 class="font-display text-base font-semibold text-white mt-3 leading-snug">Pothole Detection with YOLOv11</h3>
+            <p class="text-xs text-white/60 mt-2 leading-relaxed">A road test of a YOLOv11 model detecting potholes in real time, extending the detection work toward road-condition monitoring.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 2 -->
+      <article class="reveal lift tilt bg-white/[0.04] border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="video-frame w-full overflow-hidden bg-black">
+            <!-- Replace with your extended traffic/pothole detection demo video -->
+            <video class="w-full h-full object-cover" controls preload="none" poster="images/video-poster-extension.jpg">
+              <source src="videos/Roadhazard_vehicle detection.mp4" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
+          </div>
+          <div class="p-5">
+            <span class="badge-conf text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border-white/15 text-white/80">YOLO + ResNet101</span>
+            <h3 class="font-display text-base font-semibold text-white mt-3 leading-snug">Extending the Traffic Tool for Road Hazards</h3>
+            <p class="text-xs text-white/60 mt-2 leading-relaxed">Building on the Bachelor's thesis detection pipeline, adapted to flag road-surface hazards alongside vehicles.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 3 -->
+      <article class="reveal lift tilt bg-white/[0.04] border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="video-frame w-full overflow-hidden bg-black">
+            <!-- Replace with your DatEx WebGIS portal demo video -->
+            <video class="w-full h-full object-cover" controls preload="none" poster="images/video-poster-datex.jpg">
+              <source src="videos/Webgis.mp4" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
+          </div>
+          <div class="p-5">
+            <span class="badge-conf text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border-white/15 text-white/80">WebGIS · Internship</span>
+            <h3 class="font-display text-base font-semibold text-white mt-3 leading-snug">WebGIS Portal Development at DatEx</h3>
+            <p class="text-xs text-white/60 mt-2 leading-relaxed">A look at the interactive WebGIS portal built for the Chattogram Development Authority during my internship.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 4 -->
+      <article class="reveal lift tilt bg-white/[0.04] border border-white/10 rounded-2xl overflow-hidden flex flex-col">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="video-frame w-full overflow-hidden bg-black">
+            <!-- Replace with your smart city traffic management demo video -->
+            <video class="w-full h-full object-cover" controls preload="none" poster="images/video-poster-traffic.jpg">
+              <source src="videos/Deep Learning for Smart City Traffic Management.mp4" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
+          </div>
+          <div class="p-5">
+            <span class="badge-conf text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border-white/15 text-white/80">Deep Learning · Smart City</span>
+            <h3 class="font-display text-base font-semibold text-white mt-3 leading-snug">Deep Learning for Smart City Traffic Management</h3>
+            <p class="text-xs text-white/60 mt-2 leading-relaxed">An early demonstration of deep learning-based vehicle detection and tracking for smart-city traffic management.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="reveal text-center text-white/40 text-xs font-mono mt-10">
+      Clips from ongoing projects and fieldwork.
+    </p>
+  </div>
+  <div class="curve-edge curve-bottom" aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C360,100 1080,0 1440,60 L1440,100 L0,100 Z" fill="#f8fafc"/></svg></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PUBLICATIONS                                                  -->
+<!-- ============================================================ -->
+<section id="publications" class="py-28">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="reveal mb-14 max-w-2xl">
+      <span class="eyebrow">Publications</span>
+      <h2 class="font-display font-semibold text-navy text-3xl sm:text-4xl mt-5">7 published · 2 under review · 5 conference papers</h2>
+    </div>
+
+    <!-- Highlighted papers -->
+    <div class="reveal grid md:grid-cols-3 gap-6 mb-16">
+      <div class="lift bg-navy text-white rounded-2xl p-7">
+        <span class="font-mono text-[11px] text-teal-light uppercase tracking-widest">Most cited method</span>
+        <h3 class="font-display text-lg font-semibold mt-3 leading-snug">Ensemble Deep Learning for Landslide Susceptibility &amp; Road Vulnerability</h3>
+        <p class="text-sm text-white/70 mt-2">Geomatics, Natural Hazards and Risk (2026)</p>
+      </div>
+      <div class="lift bg-white border border-slate-200 rounded-2xl p-7">
+        <span class="font-mono text-[11px] text-teal-dark uppercase tracking-widest">Cross-continental</span>
+        <h3 class="font-display text-lg font-semibold text-navy mt-3 leading-snug">Mapping Wildfire Dynamics: GeoAI-Driven Comparative Analysis, California</h3>
+        <p class="text-sm text-inkmute mt-2">GeoMatics (2025)</p>
+      </div>
+      <div class="lift bg-white border border-slate-200 rounded-2xl p-7">
+        <span class="font-mono text-[11px] text-teal-dark uppercase tracking-widest">Regional benchmark</span>
+        <h3 class="font-display text-lg font-semibold text-navy mt-3 leading-snug">Improved RSEI for Urban Sustainability: 100 Resilient Cities, South Asia</h3>
+        <p class="text-sm text-inkmute mt-2">Environmental Monitoring and Assessment (2026)</p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-x-12 gap-y-12">
+      <!-- Journal articles -->
+      <div class="reveal">
+        <h3 class="font-display text-xl font-semibold text-navy mb-6 flex items-center gap-3">
+          Journal Articles
+          <span class="text-xs font-mono font-normal text-inkmute">(9)</span>
+        </h3>
+        <ul class="space-y-5 text-sm">
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-pub text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">Published</span>
+            Biswas, J. &amp; Biswas, N. (2026). Improved remote sensing ecological index for monitoring urban sustainability: 100 resilient cities vs non-resilient cities in South Asia. <em>Environmental Monitoring and Assessment</em>, 198, 309.
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-pub text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">Published</span>
+            Biswas, N., Islam, K. S., Efty, E. A., Das, S., Pathan, A. M., &amp; Ferdaus, M. R. (2026). Ensemble deep learning framework for landslide susceptibility mapping and road vulnerability index development in the Chittagong Hill Tracts, Bangladesh. <em>Geomatics, Natural Hazards and Risk</em>, 17(1).
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-pub text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">Published</span>
+            Biswas, N., Biswas, J., Shahid, I. U., &amp; Sabuj, M. H. (2025). Mapping wildfire dynamics: GeoAI-driven comparative analysis of deep and machine learning ensembles for susceptibility prediction in California. <em>GeoMatics</em>, 5(1).
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-pub text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">Published</span>
+            Biswas, N., et al. (2025). Geostatistical assessment of spatial climate dynamics using mono window machine learning algorithm for land cover and thermal environment analysis. <em>Theoretical and Applied Climatology</em>.
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-pub text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">Published</span>
+            Miah, M. T., Hasan, M. R., Fariha, J. N., Biswas, N., Rahaman, K., et al. (2026). Spatiotemporal mapping of wildfire zonation and drought analysis in Nova Scotia using machine learning and remote sensing. <em>Earth Systems and Environment</em>.
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-pub text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">Published</span>
+            Miah, M. T., Hossain, M. Z., Biswas, N., &amp; Rahaman, K. R. (2025). Evaluating community vulnerability and co-management strategies in the Sundarbans forest-dependent region of Bangladesh: a socio-economic perspective. <em>Local Environment</em>.
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-pub text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">Published</span>
+            Biswas, N., Rahaman, K. R., et al. (2023). Exploring the nexus between land cover change dynamics and spatial heterogeneity of demographic trajectories in rapidly growing ecosystems of South Asian cities. <em>Ecological Indicators</em>.
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-rev text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">Under Review</span>
+            Biswas, N. &amp; Islam, K. S. (2025). Assessing the impact of land use and land cover changes on land surface temperature dynamics in the coastal region of Bangladesh: deep learning and AHP integration. <em>Environmental Monitoring and Assessment</em>.
+          </li>
+          <li>
+            <span class="badge-rev text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">Under Review</span>
+            Biswas, N. &amp; Islam, K. S. (2025). Evolution and advances in water body detection using remote sensing: a systematic review of methods, sensors, and fusion approaches (1984–2025).
+          </li>
+        </ul>
+      </div>
+
+      <!-- Conference papers -->
+      <div class="reveal">
+        <h3 class="font-display text-xl font-semibold text-navy mb-6 flex items-center gap-3">
+          Conference Papers &amp; Presentations
+          <span class="text-xs font-mono font-normal text-inkmute">(5)</span>
+        </h3>
+        <ul class="space-y-5 text-sm">
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-conf text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">ICCESD 2026</span>
+            Biswas, N., Gazi, B. &amp; Paul, S. (2026). Land surface temperature trend analysis and prediction for urban heat crisis management in Khulna City Corporation, Bangladesh.
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-conf text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">ICCESD 2026</span>
+            Biswas, N., Gazi, B. &amp; Paul, S. (2026). Assessment of land use and land cover changes and future predictions using CA-ANN simulation for Khulna City Corporation, Bangladesh.
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-conf text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">ICCEI 2025</span>
+            Biswas, N., Gazi, B. &amp; Ferdaus, M. R. (2025). Analyzing and predicting urban travel behavior using Structural Equation Modeling: a case study of Khulna City.
+          </li>
+          <li class="pb-5 border-b border-slate-200">
+            <span class="badge-conf text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">ICCEI 2025</span>
+            Jahan, N., Biswas, N. &amp; Chaklader Swadin, B. (2025). Influence of private vehicle ownership on household travel patterns in Khulna City.
+          </li>
+          <li class="pb-5">
+            <span class="badge-conf text-[10px] font-mono uppercase px-2 py-0.5 rounded-full mr-2">ICERIE 2025</span>
+            Das, S., Biswas, N., Niha, A. I. &amp; Paul, S. (2025). Predicting vegetation trends in Sylhet Division: an LSTM-based analysis of NDVI dynamics.
+          </li>
+        </ul>
+
+        <div class="mt-9 bg-canvas border border-slate-200 rounded-2xl p-6">
+          <h4 class="font-display font-semibold text-navy mb-3">Research Experience Timeline</h4>
+          <ul class="space-y-3 text-sm text-ink/85">
+            <li><span class="font-mono text-xs text-teal-dark">2026&ndash;</span> Co-Researcher, The People's Riverscape (CNRS × Oxfam TROSA2)</li>
+            <li><span class="font-mono text-xs text-teal-dark">2025&ndash;26</span> Research Fellow, Cultural Adaptation &amp; Linguistic Vulnerability (Prerona NGO)</li>
+            <li><span class="font-mono text-xs text-teal-dark">2025</span> Research Associate, Multi-Sensor Fusion Blue Space Detection</li>
+            <li><span class="font-mono text-xs text-teal-dark">2025</span> Research Assistant, Geography of Housing Stress, Khulna</li>
+            <li><span class="font-mono text-xs text-teal-dark">2023&ndash;</span> Researcher, Trans Geo Virtual Research Lab (TGVRL)</li>
+            <li><span class="font-mono text-xs text-teal-dark">2024</span> Research Assistant, LULC &amp; LST Dynamics, Coastal Bangladesh</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TECHNICAL SKILLS                                              -->
+<!-- ============================================================ -->
+<section id="skills" class="py-28 bg-white border-t border-slate-200/70">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="reveal mb-14 max-w-2xl">
+      <span class="eyebrow">Technical Skills</span>
+      <h2 class="font-display font-semibold text-navy text-3xl sm:text-4xl mt-5">Tools of the trade</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal lift border border-slate-200 rounded-2xl p-7">
+        <h3 class="font-display font-semibold text-navy mb-4">GIS &amp; Remote Sensing</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">ArcGIS Pro</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">QGIS</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">PostGIS</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Google Earth Engine</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Leaflet.js</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">OpenLayers</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Sentinel-2 / Landsat</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">SAR Data</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Drone/UAV Processing</span>
+        </div>
+      </div>
+
+      <div class="reveal lift border border-slate-200 rounded-2xl p-7">
+        <h3 class="font-display font-semibold text-navy mb-4">Programming</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Python</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">TensorFlow / Keras</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">GeoPandas</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Rasterio</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Scikit-learn</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">R</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">JavaScript</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">SQL</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">MATLAB</span>
+        </div>
+      </div>
+
+      <div class="reveal lift border border-slate-200 rounded-2xl p-7">
+        <h3 class="font-display font-semibold text-navy mb-4">Deep Learning</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">YOLO</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">ResNet / VGG</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Semantic Segmentation</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">LSTM Time-Series</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">CA-ANN Simulation</span>
+        </div>
+      </div>
+
+      <div class="reveal lift border border-slate-200 rounded-2xl p-7">
+        <h3 class="font-display font-semibold text-navy mb-4">Statistical Methods</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Discrete Choice Modeling</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">SEM</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">AHP</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Spatial Clustering</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Kriging</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">IBM SPSS</span>
+        </div>
+      </div>
+
+      <div class="reveal lift border border-slate-200 rounded-2xl p-7">
+        <h3 class="font-display font-semibold text-navy mb-4">Design &amp; Tools</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">AutoCAD</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Adobe Photoshop</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Adobe Illustrator</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">Git / GitHub</span>
+          <span class="pill text-xs bg-canvas border border-slate-200 px-3 py-1.5 rounded-full">VS Code</span>
+        </div>
+      </div>
+
+      <div class="reveal lift border border-slate-200 rounded-2xl p-7">
+        <h3 class="font-display font-semibold text-navy mb-4">Selected Certifications</h3>
+        <ul class="text-sm text-ink/85 space-y-2">
+          <li>Google Earth Engine, Khulna University (2024)</li>
+          <li>Reinforcement Learning: Beginner to Master, Udemy (2023)</li>
+          <li>Urban Climate Resilience, GIZ Bangladesh (2022)</li>
+          <li>GIS Data Formats &amp; Quality, UC Davis / Coursera</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PROFESSIONAL MEMBERSHIPS                                      -->
+<!-- ============================================================ -->
+<section id="memberships" class="py-28">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="reveal mb-14 max-w-2xl">
+      <span class="eyebrow">Professional Memberships &amp; Service</span>
+      <h2 class="font-display font-semibold text-navy text-3xl sm:text-4xl mt-5">Where else I contribute</h2>
+    </div>
+
+    <div class="reveal grid sm:grid-cols-3 gap-6">
+      <div class="lift bg-white border border-slate-200 rounded-2xl p-7">
+        <p class="font-mono text-xs text-teal-dark uppercase tracking-widest mb-3">Oct 2025 &ndash; Present</p>
+        <h3 class="font-display font-semibold text-navy text-lg leading-snug">Member, Bangladesh Institute of Planners (BIP)</h3>
+        <p class="text-sm text-ink/80 mt-3 leading-relaxed">Professional development, policy discussions, and networking on sustainable urban development in Bangladesh.</p>
+      </div>
+      <div class="lift bg-white border border-slate-200 rounded-2xl p-7">
+        <p class="font-mono text-xs text-teal-dark uppercase tracking-widest mb-3">2022 &ndash; Present</p>
+        <h3 class="font-display font-semibold text-navy text-lg leading-snug">Member, International Youth Change Maker</h3>
+        <p class="text-sm text-ink/80 mt-3 leading-relaxed">Youth-led initiatives on community development, social innovation, and climate action.</p>
+      </div>
+      <div class="lift bg-white border border-slate-200 rounded-2xl p-7">
+        <p class="font-mono text-xs text-teal-dark uppercase tracking-widest mb-3">2022 &ndash; Present</p>
+        <h3 class="font-display font-semibold text-navy text-lg leading-snug">Volunteer, Come For Road Child</h3>
+        <p class="text-sm text-ink/80 mt-3 leading-relaxed">Educational resources and welfare support for street children to facilitate social reintegration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CONTACT                                                       -->
+<!-- ============================================================ -->
+<section id="contact" class="py-28 bg-navy relative overflow-hidden">
+  <div class="curve-edge curve-top" aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C360,100 1080,0 1440,60 L1440,100 L0,100 Z" fill="#f8fafc"/></svg></div>
+  <div class="absolute inset-0 graticule opacity-[0.14] pointer-events-none" style="filter:invert(1);"></div>
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <span class="scanline" style="animation-duration:11s;"></span>
+  </div>
+
+  <div class="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
+    <span class="eyebrow text-teal-light justify-center">Contact</span>
+    <h2 class="font-display font-semibold text-white text-3xl sm:text-4xl lg:text-5xl mt-5 leading-tight">
+      Let's talk about <span class="italic text-teal-light">working together.</span>
+    </h2>
+    <p class="text-white/70 mt-6 max-w-xl mx-auto leading-relaxed">
+      Open to doctoral opportunities, research collaborations, and conversations on GeoAI, disaster risk, and
+      participatory planning. I'm based in Khulna, Bangladesh, and happy to work across time zones.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <a href="mailto:niloyurp48@gmail.com" class="inline-flex items-center gap-2 bg-teal hover:bg-teal-light text-white text-sm font-medium px-7 py-3.5 rounded-full transition-colors duration-300">
+        niloyurp48@gmail.com
+      </a>
+      <a href="tel:+8801995015632" class="inline-flex items-center gap-2 border border-white/25 hover:border-teal-light hover:text-teal-light text-white text-sm font-medium px-7 py-3.5 rounded-full transition-colors duration-300">
+        +880 1995-015632
+      </a>
+      <a href="https://linkedin.com/in/niloybiswasurp" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-white/25 hover:border-teal-light hover:text-teal-light text-white text-sm font-medium px-7 py-3.5 rounded-full transition-colors duration-300">
+        LinkedIn ↗
+      </a>
+    </div>
+
+    <p class="coord text-white/40 text-xs mt-14">22.8456° N, 89.5403° E &middot; Khulna, Bangladesh</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                        -->
+<!-- ============================================================ -->
+<button id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<footer class="bg-navy border-t border-white/10 py-8">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-white/50 text-xs font-mono">© <span id="year"></span> Niloy Biswas. All rights reserved.</p>
+    <p class="text-white/40 text-xs">Urban Planner &amp; GeoAI Researcher · Khulna, Bangladesh</p>
+  </div>
+</footer>
+
+<!-- ============================================================ -->
+<!-- SCRIPT                                                        -->
+<!-- ============================================================ -->
+<script>
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- Sticky nav background + scroll progress + back-to-top ----------
+  const navbar = document.getElementById('navbar');
+  const progressBar = document.getElementById('progressBar');
+  const toTop = document.getElementById('toTop');
+  const onScroll = () => {
+    if (window.scrollY > 24) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+
+    if (window.scrollY > 700) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ---------- Tilt effect on cards (fine pointer + motion allowed only) ----------
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canHover && !prefersReducedMotion) {
+    document.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // ---------- Mobile menu toggle ----------
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const barTop = document.getElementById('barTop');
+  const barMid = document.getElementById('barMid');
+  const barBot = document.getElementById('barBot');
+  let menuOpen = false;
+
+  function setMenu(open){
+    menuOpen = open;
+    mobileMenu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    barTop.style.transform = open ? 'translateY(7px) rotate(45deg)' : 'none';
+    barBot.style.transform = open ? 'translateY(-7px) rotate(-45deg)' : 'none';
+    barMid.style.opacity = open ? '0' : '1';
+  }
+  menuBtn.addEventListener('click', () => setMenu(!menuOpen));
+  document.querySelectorAll('.mobilelink').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // ---------- Scroll reveal (Intersection Observer) ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ---------- Active nav link highlighting ----------
+  const sections = document.querySelectorAll('main, section[id]');
+  const navLinks = document.querySelectorAll('.navlink');
+  const sectionEls = document.querySelectorAll('section[id]');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector(`.navlink[href="#${id}"]`);
+      if (!link) return;
+      if (entry.isIntersecting){
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+  sectionEls.forEach(sec => navObserver.observe(sec));
+</script>
+
+</body>
+</html>
