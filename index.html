@@ -9,131 +9,246 @@
 <meta property="og:description" content="Remote sensing, deep learning and survey research for climate-resilient planning in Bangladesh.">
 <meta property="og:image" content="https://niloybiswas190448.github.io/portfolio/images/web/portrait.jpg">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF9F6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231E3A5F'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='white' text-anchor='middle'%3ENB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
-  --bg:#FAF9F6; --surface:#FFFFFF; --ink:#16202E; --muted:#4B5563; --faint:#6B7280;
-  --rule:#DCD8D0; --primary:#1E3A5F; --link:#1E4E8C; --accent:#9A4A0B;
+  --bg:#FAF9F6; --surface:#FFFFFF; --sunk:#F2F0EB; --ink:#152033; --muted:#4A5565; --faint:#687384;
+  --rule:#E0DCD3; --rule-strong:#C9C3B6; --primary:#1E3A5F; --primary-ink:#FFFFFF; --link:#1D4C89; --accent:#9A4A0B;
   --serif:"Crimson Pro",Georgia,"Times New Roman",serif;
   --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --measure:46rem;
+  --radius:6px; --shadow:0 1px 2px rgba(21,32,51,.06),0 4px 14px rgba(21,32,51,.06);
+  --head-h:64px;
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#14181F;--surface:#1B2029;--ink:#E7E5E0;--muted:#B4B8BF;--faint:#9AA0A8;
-  --rule:#2E3440;--primary:#A9C2E3;--link:#8DB4EA;--accent:#E3A15F;}
+  :root{--bg:#12161D;--surface:#191E27;--sunk:#161B23;--ink:#E8E6E1;--muted:#B5BAC2;--faint:#99A0AA;
+  --rule:#2A303B;--rule-strong:#3A4250;--primary:#A9C2E3;--primary-ink:#0F1A2A;--link:#93B8EC;--accent:#E3A15F;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.125rem;line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 12px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.125rem;line-height:1.6;text-rendering:optimizeLegibility}
 img,video{max-width:100%;height:auto;display:block}
+svg.i{width:1.1em;height:1.1em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible,video:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
-.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:.5rem 1rem;z-index:10}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:.6rem 1rem;z-index:50}
 .skip:focus{left:1rem;top:1rem}
-.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.site-head{border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
-.site-head .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding-top:.85rem;padding-bottom:.85rem}
-.brand{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--ink);text-decoration:none}
-.site-head nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
-.site-head nav a{color:var(--muted);text-decoration:none;font-size:.95rem;padding:.35rem 0;display:inline-block}
-.site-head nav a:hover{color:var(--ink);text-decoration:underline}
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.site-head.scrolled{border-bottom-color:var(--rule);box-shadow:0 1px 8px rgba(21,32,51,.05)}
+.site-head .wrap{height:var(--head-h);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.005em}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.15rem}
+.nav a{display:block;color:var(--muted);text-decoration:none;font-size:.97rem;font-weight:600;padding:.5rem .7rem;border-radius:var(--radius);position:relative;transition:color .15s,background-color .15s}
+.nav a:hover{color:var(--ink);background:var(--sunk)}
+.nav a[aria-current="true"]{color:var(--ink)}
+.nav a[aria-current="true"]::after{content:"";position:absolute;left:.7rem;right:.7rem;bottom:.2rem;height:2px;background:var(--accent);border-radius:2px}
+.menu-btn{display:none;align-items:center;gap:.4rem;font:inherit;font-size:.97rem;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--rule-strong);border-radius:var(--radius);padding:.45rem .8rem;min-height:44px;cursor:pointer}
 
-section{padding:3.25rem 0;border-top:1px solid var(--rule);scroll-margin-top:4rem}
-h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink);line-height:1.2;margin:0}
-h1{font-size:clamp(2.2rem,5vw,3rem);letter-spacing:-.01em}
-h2{font-size:1.75rem}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.55rem 1.1rem;border-radius:var(--radius);font-weight:600;font-size:1rem;text-decoration:none;border:1px solid var(--primary);transition:background-color .15s,color .15s,border-color .15s;cursor:pointer}
+.btn-primary{background:var(--primary);color:var(--primary-ink)}
+.btn-primary:hover{background:color-mix(in srgb,var(--primary) 88%,#000)}
+.btn-ghost{background:transparent;color:var(--primary);border-color:var(--rule-strong)}
+.btn-ghost:hover{border-color:var(--primary);background:var(--surface)}
+.iconlinks{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;list-style:none;margin:0;padding:0}
+.iconlinks a{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted);text-decoration:none;font-weight:600;font-size:.97rem;min-height:44px}
+.iconlinks a:hover{color:var(--ink);text-decoration:underline}
+
+/* ---------- hero ---------- */
+.hero{padding:4.5rem 0 4rem;display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:4rem;align-items:center}
+.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);line-height:1.15;margin:0;font-weight:600}
+h1{font-size:clamp(2.6rem,6vw,3.9rem);letter-spacing:-.015em;font-weight:700}
+.hero .role{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.4vw,1.6rem);color:var(--muted);margin:.5rem 0 1.5rem;line-height:1.3}
+.hero .bio{max-width:38rem;color:var(--ink);margin:0 0 1.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.25rem}
+.portrait{margin:0;position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+.portrait figcaption{margin-top:.75rem;font-size:.92rem;color:var(--faint);display:flex;align-items:center;gap:.4rem}
+
+.now{border:1px solid var(--rule);background:var(--surface);border-radius:var(--radius);padding:1.25rem 1.5rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1.5rem;margin-bottom:1rem}
+.now dt{font-size:.82rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding-top:.2rem}
+.now dd{margin:0}
+
+/* ---------- sections ---------- */
+section{padding:4.5rem 0;border-top:1px solid var(--rule)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+h2{font-size:clamp(1.9rem,3.2vw,2.3rem);letter-spacing:-.01em}
+.sec-head p{margin:0;color:var(--muted);max-width:36rem}
 h3{font-size:1.3rem}
 p{margin:0 0 1rem}
-.sec-grid{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:2rem}
-.sec-grid > h2{padding-top:.1rem}
-.lead{max-width:var(--measure)}
-.small{font-size:.92rem;color:var(--muted)}
-.label{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:0 0 .25rem}
+.muted{color:var(--muted)}
+.small{font-size:.94rem}
+.label{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:0 0 .4rem}
 
-.intro{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2.75rem;align-items:start;padding:3.5rem 0 3.25rem}
-.portrait{border:1px solid var(--rule);background:var(--surface);padding:.4rem;margin:0}
-.portrait img{aspect-ratio:3/4;object-fit:cover;width:100%}
-.role{font-family:var(--serif);font-size:1.35rem;font-style:italic;color:var(--muted);margin:.35rem 0 1.5rem}
-.intro p{max-width:var(--measure)}
-.links{list-style:none;padding:0;margin:1.5rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.97rem}
-.note{border-left:3px solid var(--accent);padding:.2rem 0 .2rem .9rem;margin-top:1.25rem}
+/* research themes */
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.theme{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--primary);border-radius:var(--radius);padding:1.5rem}
+.theme h3{font-size:1.35rem;margin-bottom:.6rem}
+.theme p{color:var(--muted);font-size:1rem;margin-bottom:1rem}
+.kw{list-style:none;margin:0;padding:0;font-size:.94rem;color:var(--ink)}
+.kw li{padding:.35rem 0;border-top:1px dashed var(--rule)}
 
-.interests{columns:2;column-gap:2.5rem;margin:0;padding-left:1.1rem}
-.interests li{margin:0 0 .45rem;break-inside:avoid}
+/* publications */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.75rem}
+.filters button{font:inherit;font-size:.95rem;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--rule-strong);border-radius:999px;padding:.4rem 1rem;min-height:40px;cursor:pointer;transition:all .15s}
+.filters button:hover{color:var(--ink);border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.filters .count{opacity:.75;font-weight:400;margin-left:.3rem}
+html:not(.js) .filters{display:none}
+.pubgroup{margin-bottom:2.5rem}
+.pubgroup h3{font-size:1.2rem;margin:0 0 .25rem;display:flex;align-items:baseline;gap:.6rem}
+.pubgroup h3 span{font-family:var(--sans);font-size:.9rem;color:var(--faint);font-weight:400}
+.pubs{list-style:none;margin:0;padding:0}
+.pub{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:1.25rem;padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.pub .yr{font-family:var(--serif);font-size:1.2rem;color:var(--faint);line-height:1.4}
+.pub .title{font-family:var(--serif);font-size:1.22rem;line-height:1.35;color:var(--ink);font-weight:600;display:block;margin-bottom:.25rem}
+.pub .authors{font-size:.98rem;color:var(--muted)}
+.pub .me{color:var(--ink);font-weight:700}
+.pub .venue{font-style:italic;color:var(--ink)}
+.pub .links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.55rem}
+.tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:600;padding:.2rem .6rem;border:1px solid var(--rule-strong);border-radius:4px;color:var(--link);text-decoration:none;min-height:32px}
+.tag:hover{border-color:var(--link);background:var(--surface)}
+.tag.static{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.pub[hidden],.pubgroup[hidden]{display:none}
 
-.pubs{list-style:none;margin:0 0 2.25rem;padding:0}
-.pubs li{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:1rem;padding:.8rem 0;border-top:1px solid var(--rule)}
-.pubs li:last-child{border-bottom:1px solid var(--rule)}
-.pubs .yr{font-variant-numeric:tabular-nums;color:var(--faint);font-size:.95rem;padding-top:.05rem}
-.pubs .me{font-weight:700}
-.pubs .venue{font-style:italic}
-h3.sub{font-size:1.2rem;margin:0 0 .6rem}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.card:hover{box-shadow:var(--shadow);border-color:var(--rule-strong)}
+.card .fig{position:relative;display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--rule);background:#fff;cursor:zoom-in}
+.card .fig img{width:100%;aspect-ratio:16/10;object-fit:contain;padding:.6rem}
+.card .fig .zoom{position:absolute;right:.6rem;bottom:.6rem;display:inline-flex;align-items:center;gap:.3rem;background:rgba(21,32,51,.78);color:#fff;font:600 .8rem var(--sans);padding:.3rem .55rem;border-radius:4px;opacity:0;transition:opacity .15s}
+.card .fig:hover .zoom,.card .fig:focus-visible .zoom{opacity:1}
+.card .body{padding:1.35rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.32rem;margin-bottom:.55rem}
+.card p{font-size:1rem;color:var(--muted)}
+.card .methods{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0 0 1rem}
+.card .methods li{font-size:.82rem;background:var(--sunk);color:var(--ink);padding:.15rem .55rem;border-radius:4px}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.95rem;align-items:center}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .body{padding:1.75rem}
+.card.wide .note-col{flex:0 0 16rem;background:var(--sunk);padding:1.75rem;border-right:1px solid var(--rule)}
+.card.wide .note-col .big{font-family:var(--serif);font-size:2.4rem;font-weight:600;line-height:1;color:var(--ink)}
+.card.wide .note-col p{font-size:.95rem;margin:.35rem 0 1.1rem}
 
-.proj{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.75rem;padding:1.6rem 0;border-top:1px solid var(--rule)}
-.proj:first-child{padding-top:0;border-top:0}
-.proj figure{margin:0;border:1px solid var(--rule);background:#fff;padding:.35rem;align-self:start}
-.proj figure img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
-.proj h3{margin:0 0 .5rem}
-.proj p{margin:0 0 .55rem;max-width:40rem}
-.proj .meta{font-size:.92rem;color:var(--muted)}
-.proj.noimg{grid-template-columns:minmax(0,1fr)}
-
-.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.75rem}
+/* demos */
+.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
 .clips figure{margin:0}
-.clips video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid var(--rule)}
-.clips figcaption{margin-top:.6rem}
-.clips figcaption strong{font-family:var(--serif);font-size:1.15rem;font-weight:600;display:block}
+.clips video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:var(--radius)}
+.clips figcaption{margin-top:.75rem}
+.clips figcaption strong{font-family:var(--serif);font-size:1.2rem;font-weight:600;display:block;color:var(--ink)}
 
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1rem;padding:.6rem 0;border-top:1px solid var(--rule)}
-.tl li:first-child{border-top:0;padding-top:0}
-.tl .when{color:var(--faint);font-variant-numeric:tabular-nums;font-size:.95rem}
-.edu{margin-bottom:1.75rem}
-.edu h3{font-size:1.25rem}
-.edu p{margin:.3rem 0;max-width:var(--measure)}
-.skills{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.55rem 1.25rem;margin:0}
-.skills dt{font-weight:700}
-.skills dd{margin:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
-.plain{margin:0;padding-left:1.1rem}
-.plain li{margin-bottom:.45rem}
-.contact dl{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.5rem 1rem;margin:0}
-.contact dt{color:var(--faint)}
-.contact dd{margin:0}
-footer{border-top:1px solid var(--rule);padding:1.75rem 0 2.5rem;color:var(--faint);font-size:.9rem}
+/* timeline */
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:3.5rem}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:5px;top:.6rem;bottom:.6rem;width:2px;background:var(--rule)}
+.timeline li{position:relative;padding:0 0 1.6rem 1.9rem}
+.timeline li::before{content:"";position:absolute;left:0;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--primary)}
+.timeline li.current::before{background:var(--primary)}
+.timeline .when{font-size:.88rem;font-weight:700;letter-spacing:.04em;color:var(--faint);text-transform:uppercase}
+.timeline .what{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.3;margin:.1rem 0 .15rem}
+.timeline .where{font-size:.98rem;color:var(--ink)}
+.timeline .desc{font-size:.97rem;color:var(--muted);margin:.3rem 0 0}
+h3.sub{font-size:1.25rem;margin:0 0 1.25rem}
 
+/* education + skills */
+.edu{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:1.4rem 1.5rem;margin-bottom:1.25rem}
+.edu h3{font-size:1.25rem;margin-bottom:.2rem}
+.edu p{margin:.25rem 0;font-size:1rem}
+.grant{border-left:3px solid var(--accent);padding:.25rem 0 .25rem 1rem;margin:1.5rem 0}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 2.5rem;margin:0}
+.skills div{border-top:1px solid var(--rule);padding-top:.9rem}
+.skills dt{font-family:var(--serif);font-size:1.15rem;font-weight:600;margin-bottom:.3rem}
+.skills dd{margin:0;color:var(--muted);font-size:1rem}
+.plain{margin:0;padding:0;list-style:none}
+.plain li{padding:.55rem 0;border-top:1px solid var(--rule);font-size:1rem}
+.plain li span{color:var(--faint)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+
+/* contact */
+.contact-box{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem;align-items:start}
+.contact-box h2{font-size:clamp(2rem,4vw,2.7rem);margin-bottom:1rem}
+.contact-list{list-style:none;margin:0;padding:0}
+.contact-list li{display:flex;gap:.9rem;align-items:center;padding:.85rem 0;border-top:1px solid var(--rule)}
+.contact-list li:last-child{border-bottom:1px solid var(--rule)}
+.contact-list .k{font-size:.82rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);width:5.5rem;flex:none}
+footer{border-top:1px solid var(--rule);padding:2rem 0 3rem;color:var(--faint);font-size:.94rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{color:var(--muted)}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,1200px);max-height:92vh}
+dialog.lb::backdrop{background:rgba(10,14,20,.82)}
+dialog.lb img{max-height:80vh;width:auto;margin:0 auto;background:#fff;border-radius:var(--radius)}
+dialog.lb p{color:#E8E6E1;text-align:center;margin:.75rem 0 0;font-size:.97rem}
+dialog.lb .close{position:fixed;top:1rem;right:1rem;display:inline-flex;align-items:center;gap:.4rem;font:600 1rem var(--sans);color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:var(--radius);padding:.5rem .9rem;min-height:44px;cursor:pointer}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .themes{grid-template-columns:minmax(0,1fr)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+}
 @media (max-width:860px){
-  .sec-grid{grid-template-columns:minmax(0,1fr);gap:1.25rem}
-  .proj{grid-template-columns:minmax(0,1fr);gap:1rem}
-  .proj figure{max-width:30rem}
+  .menu-btn{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:var(--head-h);background:var(--bg);border-bottom:1px solid var(--rule);box-shadow:0 8px 16px rgba(21,32,51,.08);display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;padding:.5rem 1.5rem 1rem}
+  .nav a{padding:.75rem .25rem;font-size:1.05rem}
+  .nav a[aria-current="true"]::after{left:-.75rem;right:auto;top:.8rem;bottom:.8rem;width:3px;height:auto}
+  html:not(.js) .nav{display:block;position:static;box-shadow:none}
+  html:not(.js) .menu-btn{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);gap:2rem;padding-top:2.5rem}
+  .portrait{order:-1;max-width:13rem}
+  .projects,.clips{grid-template-columns:minmax(0,1fr)}
+  .card.wide{flex-direction:column}
+  .card.wide .note-col{flex:none;border-right:0;border-bottom:1px solid var(--rule)}
 }
-@media (max-width:700px){
-  .intro{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:2.25rem}
-  .portrait{max-width:12rem}
-  .interests{columns:1}
-  .clips,.two{grid-template-columns:minmax(0,1fr)}
-  .skills,.contact dl{grid-template-columns:minmax(0,1fr);gap:.1rem}
-  .skills dd,.contact dd{margin-bottom:.65rem}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:.1rem}
-  .site-head{position:static}
-  section{padding:2.5rem 0}
+@media (max-width:640px){
+  .wrap{padding:0 1rem}
+  section{padding:3.25rem 0}
+  .pub{grid-template-columns:minmax(0,1fr);gap:.15rem}
+  .skills,.two,.contact-box{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .now{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .now dd{margin-bottom:.6rem}
+  .actions .btn{flex:1 1 auto;justify-content:center}
 }
-@media print{.site-head,#demos{display:none}body{background:#fff;color:#000}}
+@media print{.site-head,#demos,.filters,.actions{display:none}body{background:#fff;color:#000}section{padding:1.5rem 0}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head">
+<header class="site-head" id="head">
   <div class="wrap">
     <a class="brand" href="#top">Niloy Biswas</a>
-    <nav aria-label="Sections">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><svg class="i"><use href="#i-menu"/></svg>Menu</button>
+    <nav class="nav" id="nav" aria-label="Sections">
       <ul>
         <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
@@ -149,276 +264,326 @@ footer{border-top:1px solid var(--rule);padding:1.75rem 0 2.5rem;color:var(--fai
 <main id="main">
 <div class="wrap">
 
-  <div class="intro" id="top">
+  <!-- ===== HERO ===== -->
+  <div class="hero" id="top">
+    <div>
+      <p class="eyebrow">Applying for PhD positions · Fall 2027</p>
+      <h1>Niloy Biswas</h1>
+      <p class="role">Urban planner and GeoAI researcher working on climate resilience and spatial analytics in Bangladesh</p>
+      <p class="bio">I combine satellite imagery, deep learning and field surveys to give planners evidence they can act on: where landslides will cut off roads, how land cover drives urban heat, and who public transport fares leave behind. I trained in Urban and Rural Planning at Khulna University, where I completed my Master's in January 2026.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:niloyurp48@gmail.com"><svg class="i"><use href="#i-mail"/></svg>Email me</a>
+        <a class="btn btn-ghost" href="#publications"><svg class="i"><use href="#i-book"/></svg>Publications</a>
+      </div>
+      <ul class="iconlinks">
+        <li><a href="https://linkedin.com/in/niloybiswasurp"><svg class="i"><use href="#i-in"/></svg>LinkedIn</a></li>
+        <li><a href="https://www.researchgate.net/profile/Niloy-Biswas-2"><svg class="i"><use href="#i-book"/></svg>ResearchGate</a></li>
+        <li><a href="https://github.com/niloybiswas190448"><svg class="i"><use href="#i-gh"/></svg>GitHub</a></li>
+      </ul>
+    </div>
     <figure class="portrait">
       <img src="images/web/portrait.jpg" width="640" height="853" alt="Portrait of Niloy Biswas">
+      <figcaption><svg class="i"><use href="#i-pin"/></svg>Khulna, Bangladesh</figcaption>
     </figure>
-    <div>
-      <h1>Niloy Biswas</h1>
-      <p class="role">Urban planner and GeoAI researcher, Khulna University</p>
-      <p>I work at the intersection of geospatial artificial intelligence, remote sensing and participatory planning, turning satellite imagery, deep learning and field survey data into evidence for planning Bangladesh's cities and coast as the climate changes.</p>
-      <p>My research began with a deep learning tool for counting traffic on Khulna's streets and has grown into ensemble models that map landslide risk in the Chittagong Hill Tracts, wildfire susceptibility in California, and rising land surface temperature along Bangladesh's coast. Alongside the models, I run stated-preference surveys with Dhaka commuters, study housing stress across Khulna's wards, and work with Sundarbans communities on how a changing coastline is reshaping language and livelihoods.</p>
-      <p>I hold Bachelor's and Master's degrees in Urban and Rural Planning from Khulna University.</p>
-      <p class="note">I am applying for doctoral positions starting in Fall 2027, in GeoAI, climate resilience and disaster risk reduction.</p>
-      <ul class="links">
-        <li><a href="mailto:niloyurp48@gmail.com">niloyurp48@gmail.com</a></li>
-        <li><a href="https://linkedin.com/in/niloybiswasurp">LinkedIn</a></li>
-        <li><a href="https://www.researchgate.net/profile/Niloy-Biswas-2">ResearchGate</a></li>
-        <li><a href="https://github.com/niloybiswas190448">GitHub</a></li>
-      </ul>
-    </div>
   </div>
 
+  <dl class="now" aria-label="At a glance">
+    <dt>Latest</dt><dd>Assistant Data Analyst, SHIELD Project, JAAGO Foundation Trust (endline evaluation, Khulna and Bagerhat), Sep–Oct 2026</dd>
+    <dt>Lab</dt><dd>Researcher, Trans Geo Virtual Research Lab, Khulna University (since 2023)</dd>
+    <dt>Record</dt><dd>7 journal articles, 4 manuscripts under review, 5 conference papers · UGC Research Grant 2025</dd>
+  </dl>
+
+  <!-- ===== RESEARCH ===== -->
   <section id="research" aria-labelledby="h-research">
-    <div class="sec-grid">
-      <h2 id="h-research">Research interests</h2>
-      <ul class="interests">
-        <li>GeoAI and geospatial artificial intelligence</li>
-        <li>Remote sensing and multi-sensor fusion</li>
-        <li>Land surface temperature dynamics</li>
-        <li>Urban climate resilience</li>
-        <li>Disaster risk reduction</li>
-        <li>Deep learning for environmental monitoring</li>
-        <li>Spatial epidemiology</li>
-        <li>Participatory urban planning</li>
-        <li>Reinforcement learning for transportation</li>
-        <li>Water body detection and blue space mapping</li>
-      </ul>
+    <div class="sec-head">
+      <h2 id="h-research">Research</h2>
+      <p>Three connected lines of work, each pairing a modelling method with a planning decision.</p>
+    </div>
+    <div class="themes">
+      <article class="theme">
+        <h3>GeoAI and remote sensing</h3>
+        <p>Deep learning on multi-sensor satellite and drone imagery to track how land is changing.</p>
+        <ul class="kw">
+          <li>Land use / land cover change</li>
+          <li>Land surface temperature dynamics</li>
+          <li>Sentinel-2 and Landsat fusion</li>
+          <li>Water body and blue space mapping</li>
+        </ul>
+      </article>
+      <article class="theme">
+        <h3>Climate and disaster risk</h3>
+        <p>Susceptibility models that show where hazards will hit people and infrastructure.</p>
+        <ul class="kw">
+          <li>Landslide and wildfire susceptibility</li>
+          <li>Ensemble deep and machine learning</li>
+          <li>Urban climate resilience</li>
+          <li>Spatial epidemiology</li>
+        </ul>
+      </article>
+      <article class="theme">
+        <h3>Transport and urban equity</h3>
+        <p>Survey-based and computer vision methods for fairer, better-measured cities.</p>
+        <ul class="kw">
+          <li>Discrete choice and welfare models</li>
+          <li>Travel behaviour and SEM</li>
+          <li>Vehicle detection and traffic counting</li>
+          <li>Housing stress and participatory planning</li>
+        </ul>
+      </article>
     </div>
   </section>
 
+  <!-- ===== PUBLICATIONS ===== -->
   <section id="publications" aria-labelledby="h-pubs">
-    <div class="sec-grid">
+    <div class="sec-head">
       <h2 id="h-pubs">Publications</h2>
-      <div>
-        <h3 class="sub">Journal articles</h3>
-        <ol class="pubs">
-          <li><span class="yr">2026</span><span><span class="me">Biswas, N.</span>, Islam, K. S., Efty, E. A., Das, S., Pathan, A. M., &amp; Ferdaus, M. R. Ensemble deep learning framework for landslide susceptibility mapping and road vulnerability index development in the Chittagong Hill Tracts, Bangladesh. <span class="venue">Geomatics, Natural Hazards and Risk</span>, 17(1), 2634207. <a href="https://doi.org/10.1080/19475705.2026.2634207">doi:10.1080/19475705.2026.2634207</a></span></li>
-          <li><span class="yr">2026</span><span>Biswas, J., &amp; <span class="me">Biswas, N.</span> Improved remote sensing ecological index for monitoring urban sustainability: 100 resilient cities vs non-resilient cities in South Asia. <span class="venue">Environmental Monitoring and Assessment</span>, 198, 309. <a href="https://doi.org/10.1007/s10661-026-15156-w">doi:10.1007/s10661-026-15156-w</a></span></li>
-          <li><span class="yr">2026</span><span>Miah, M. T., Hasan, M. R., Fariha, J. N., <span class="me">Biswas, N.</span>, Rahaman, K., et al. Spatiotemporal mapping of wildfire zonation and drought analysis in Nova Scotia using machine learning and remote sensing. <span class="venue">Earth Systems and Environment</span>. <a href="https://doi.org/10.1007/s41748-026-01277-2">doi:10.1007/s41748-026-01277-2</a></span></li>
-          <li><span class="yr">2025</span><span><span class="me">Biswas, N.</span>, Biswas, J., Shahid, I. U., &amp; Sabuj, M. H. Mapping wildfire dynamics: GeoAI-driven comparative analysis of deep and machine learning ensembles for susceptibility prediction in California. <span class="venue">GeoMatics</span>, 5(1), 100081. <a href="https://doi.org/10.1016/j.geomat.2025.100081">doi:10.1016/j.geomat.2025.100081</a></span></li>
-          <li><span class="yr">2025</span><span><span class="me">Biswas, N.</span>, et al. Geostatistical assessment of spatial climate dynamics using mono window machine learning algorithm for land cover and thermal environment analysis. <span class="venue">Theoretical and Applied Climatology</span>. <a href="https://doi.org/10.1007/s00704-025-05750-2">doi:10.1007/s00704-025-05750-2</a></span></li>
-          <li><span class="yr">2025</span><span>Miah, M. T., Hossain, M. Z., <span class="me">Biswas, N.</span>, &amp; Rahaman, K. R. Evaluating community vulnerability and co-management strategies in the Sundarbans forest-dependent region of Bangladesh: a socio-economic perspective. <span class="venue">Local Environment</span>. <a href="https://doi.org/10.1080/13549839.2025.2570498">doi:10.1080/13549839.2025.2570498</a></span></li>
-          <li><span class="yr">2023</span><span><span class="me">Biswas, N.</span>, Rahaman, K. R., et al. Exploring the nexus between land cover change dynamics and spatial heterogeneity of demographic trajectories in rapidly growing ecosystems of South Asian cities. <span class="venue">Ecological Indicators</span>, 111299. <a href="https://doi.org/10.1016/j.ecolind.2023.111299">doi:10.1016/j.ecolind.2023.111299</a></span></li>
-        </ol>
-
-        <h3 class="sub">Under review</h3>
-        <ol class="pubs">
-          <li><span class="yr">2026</span><span><span class="me">Biswas, N.</span>, &amp; Islam, K. S. Spatial differentiation of multidimensional housing stress and housing–household mismatch in Khulna, Bangladesh. <span class="venue">Cities</span>.</span></li>
-          <li><span class="yr">2026</span><span><span class="me">Biswas, N.</span>, &amp; Islam, K. S. Why do urban tenants want to leave their residential area? Dwelling conditions, rental insecurity and neighborhood pressures in Khulna, Bangladesh. <span class="venue">Habitat International</span>.</span></li>
-          <li><span class="yr">2025</span><span><span class="me">Biswas, N.</span>, &amp; Islam, K. S. Assessing the impact of land use and land cover changes on land surface temperature dynamics in the coastal region of Bangladesh: deep learning and AHP integration. <span class="venue">Environmental Monitoring and Assessment</span>.</span></li>
-          <li><span class="yr">2025</span><span><span class="me">Biswas, N.</span>, &amp; Islam, K. S. Evolution and advances in water body detection using remote sensing: a systematic review of methods, sensors, and fusion approaches (1984–2025).</span></li>
-        </ol>
-
-        <h3 class="sub">Conference papers and presentations</h3>
-        <ol class="pubs">
-          <li><span class="yr">2026</span><span><span class="me">Biswas, N.</span>, Gazi, B., &amp; Paul, S. Land surface temperature trend analysis and prediction for urban heat crisis management in Khulna City Corporation, Bangladesh. <span class="venue">8th International Conference on Civil Engineering for Sustainable Development (ICCESD 2026)</span>.</span></li>
-          <li><span class="yr">2026</span><span><span class="me">Biswas, N.</span>, Gazi, B., &amp; Paul, S. Assessment of land use and land cover changes and future predictions using CA-ANN simulation for Khulna City Corporation, Bangladesh. <span class="venue">ICCESD 2026</span>.</span></li>
-          <li><span class="yr">2025</span><span><span class="me">Biswas, N.</span>, Gazi, B., &amp; Ferdaus, M. R. Analyzing and predicting urban travel behavior using Structural Equation Modeling: a case study of Khulna City. <span class="venue">International Conference on Civil Engineering and Infrastructure (ICCEI 2025)</span>. <a href="https://github.com/niloybiswas190448/Conference">Code</a></span></li>
-          <li><span class="yr">2025</span><span>Jahan, N., <span class="me">Biswas, N.</span>, &amp; Chaklader Swadin, B. Influence of private vehicle ownership on household travel patterns in Khulna City. <span class="venue">ICCEI 2025</span>.</span></li>
-          <li><span class="yr">2025</span><span>Das, S., <span class="me">Biswas, N.</span>, Niha, A. I., &amp; Paul, S. Predicting vegetation trends in Sylhet Division: an LSTM-based analysis of NDVI dynamics. <span class="venue">8th International Conference on Engineering Research, Innovation and Education (ICERIE 2025)</span>. <a href="https://doi.org/10.2991/978-94-6463-884-4_11">doi:10.2991/978-94-6463-884-4_11</a></span></li>
-        </ol>
-      </div>
+      <p>Bold marks my name.</p>
     </div>
+    <div class="filters" role="group" aria-label="Filter publications">
+      <button type="button" data-f="all" aria-pressed="true">All<span class="count">16</span></button>
+      <button type="button" data-f="journal" aria-pressed="false">Journal articles<span class="count">7</span></button>
+      <button type="button" data-f="review" aria-pressed="false">Under review<span class="count">4</span></button>
+      <button type="button" data-f="conf" aria-pressed="false">Conference<span class="count">5</span></button>
+      <button type="button" data-f="first" aria-pressed="false">First author<span class="count">11</span></button>
+    </div>
+
+    <div class="pubgroup" data-g="journal">
+      <h3>Journal articles <span>7</span></h3>
+      <ol class="pubs">
+        <li class="pub" data-first><span class="yr">2026</span><div><span class="title">Ensemble deep learning framework for landslide susceptibility mapping and road vulnerability index development in the Chittagong Hill Tracts, Bangladesh</span><span class="authors"><span class="me">Biswas, N.</span>, Islam, K. S., Efty, E. A., Das, S., Pathan, A. M., &amp; Ferdaus, M. R. <span class="venue">Geomatics, Natural Hazards and Risk</span>, 17(1), 2634207.</span><div class="links"><a class="tag" href="https://doi.org/10.1080/19475705.2026.2634207">DOI<svg class="i"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li class="pub"><span class="yr">2026</span><div><span class="title">Improved remote sensing ecological index for monitoring urban sustainability: 100 resilient cities vs non-resilient cities in South Asia</span><span class="authors">Biswas, J., &amp; <span class="me">Biswas, N.</span> <span class="venue">Environmental Monitoring and Assessment</span>, 198, 309.</span><div class="links"><a class="tag" href="https://doi.org/10.1007/s10661-026-15156-w">DOI<svg class="i"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li class="pub"><span class="yr">2026</span><div><span class="title">Spatiotemporal mapping of wildfire zonation and drought analysis in Nova Scotia using machine learning and remote sensing techniques</span><span class="authors">Miah, M. T., Hasan, M. R., Fariha, J. N., <span class="me">Biswas, N.</span>, Rahaman, K., et al. <span class="venue">Earth Systems and Environment</span>.</span><div class="links"><a class="tag" href="https://doi.org/10.1007/s41748-026-01277-2">DOI<svg class="i"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li class="pub" data-first><span class="yr">2025</span><div><span class="title">Mapping wildfire dynamics: GeoAI-driven comparative analysis of deep and machine learning ensembles for susceptibility prediction in California</span><span class="authors"><span class="me">Biswas, N.</span>, Biswas, J., Shahid, I. U., &amp; Sabuj, M. H. <span class="venue">GeoMatics</span>, 5(1), 100081.</span><div class="links"><a class="tag" href="https://doi.org/10.1016/j.geomat.2025.100081">DOI<svg class="i"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li class="pub" data-first><span class="yr">2025</span><div><span class="title">Geostatistical assessment of spatial climate dynamics using mono window machine learning algorithm for land cover and thermal environment analysis</span><span class="authors"><span class="me">Biswas, N.</span>, et al. <span class="venue">Theoretical and Applied Climatology</span>.</span><div class="links"><a class="tag" href="https://doi.org/10.1007/s00704-025-05750-2">DOI<svg class="i"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li class="pub"><span class="yr">2025</span><div><span class="title">Evaluating community vulnerability and co-management strategies in the Sundarbans forest-dependent region of Bangladesh: a socio-economic perspective</span><span class="authors">Miah, M. T., Hossain, M. Z., <span class="me">Biswas, N.</span>, &amp; Rahaman, K. R. <span class="venue">Local Environment</span>.</span><div class="links"><a class="tag" href="https://doi.org/10.1080/13549839.2025.2570498">DOI<svg class="i"><use href="#i-arrow"/></svg></a></div></div></li>
+        <li class="pub" data-first><span class="yr">2023</span><div><span class="title">Exploring the nexus between land cover change dynamics and spatial heterogeneity of demographic trajectories in rapidly growing ecosystems of South Asian cities</span><span class="authors"><span class="me">Biswas, N.</span>, Rahaman, K. R., et al. <span class="venue">Ecological Indicators</span>, 111299.</span><div class="links"><a class="tag" href="https://doi.org/10.1016/j.ecolind.2023.111299">DOI<svg class="i"><use href="#i-arrow"/></svg></a></div></div></li>
+      </ol>
+    </div>
+
+    <div class="pubgroup" data-g="review">
+      <h3>Under review <span>4</span></h3>
+      <ol class="pubs">
+        <li class="pub" data-first><span class="yr">2026</span><div><span class="title">Spatial differentiation of multidimensional housing stress and housing–household mismatch in Khulna, Bangladesh</span><span class="authors"><span class="me">Biswas, N.</span>, &amp; Islam, K. S. Submitted to <span class="venue">Cities</span>.</span></div></li>
+        <li class="pub" data-first><span class="yr">2026</span><div><span class="title">Why do urban tenants want to leave their residential area? Dwelling conditions, rental insecurity and neighborhood pressures in Khulna, Bangladesh</span><span class="authors"><span class="me">Biswas, N.</span>, &amp; Islam, K. S. Submitted to <span class="venue">Habitat International</span>.</span></div></li>
+        <li class="pub" data-first><span class="yr">2025</span><div><span class="title">Assessing the impact of land use and land cover changes on land surface temperature dynamics in the coastal region of Bangladesh: deep learning and AHP integration</span><span class="authors"><span class="me">Biswas, N.</span>, &amp; Islam, K. S. Submitted to <span class="venue">Environmental Monitoring and Assessment</span>.</span></div></li>
+        <li class="pub" data-first><span class="yr">2025</span><div><span class="title">Evolution and advances in water body detection using remote sensing: a systematic review of methods, sensors, and fusion approaches (1984–2025)</span><span class="authors"><span class="me">Biswas, N.</span>, &amp; Islam, K. S.</span></div></li>
+      </ol>
+    </div>
+
+    <div class="pubgroup" data-g="conf">
+      <h3>Conference papers and presentations <span>5</span></h3>
+      <ol class="pubs">
+        <li class="pub" data-first><span class="yr">2026</span><div><span class="title">Land surface temperature trend analysis and prediction for urban heat crisis management in Khulna City Corporation, Bangladesh</span><span class="authors"><span class="me">Biswas, N.</span>, Gazi, B., &amp; Paul, S. <span class="venue">8th International Conference on Civil Engineering for Sustainable Development (ICCESD 2026)</span>.</span></div></li>
+        <li class="pub" data-first><span class="yr">2026</span><div><span class="title">Assessment of land use and land cover changes and future predictions using CA-ANN simulation for Khulna City Corporation, Bangladesh</span><span class="authors"><span class="me">Biswas, N.</span>, Gazi, B., &amp; Paul, S. <span class="venue">ICCESD 2026</span>.</span></div></li>
+        <li class="pub" data-first><span class="yr">2025</span><div><span class="title">Analyzing and predicting urban travel behavior using Structural Equation Modeling: a case study of Khulna City</span><span class="authors"><span class="me">Biswas, N.</span>, Gazi, B., &amp; Ferdaus, M. R. <span class="venue">International Conference on Civil Engineering and Infrastructure (ICCEI 2025)</span>.</span><div class="links"><a class="tag" href="https://github.com/niloybiswas190448/Conference"><svg class="i"><use href="#i-code"/></svg>Code</a></div></div></li>
+        <li class="pub"><span class="yr">2025</span><div><span class="title">Influence of private vehicle ownership on household travel patterns in Khulna City</span><span class="authors">Jahan, N., <span class="me">Biswas, N.</span>, &amp; Chaklader Swadin, B. <span class="venue">ICCEI 2025</span>.</span></div></li>
+        <li class="pub"><span class="yr">2025</span><div><span class="title">Predicting vegetation trends in Sylhet Division: an LSTM-based analysis of NDVI dynamics</span><span class="authors">Das, S., <span class="me">Biswas, N.</span>, Niha, A. I., &amp; Paul, S. <span class="venue">8th International Conference on Engineering Research, Innovation and Education (ICERIE 2025)</span>.</span><div class="links"><a class="tag" href="https://doi.org/10.2991/978-94-6463-884-4_11">DOI<svg class="i"><use href="#i-arrow"/></svg></a></div></div></li>
+      </ol>
+    </div>
+    <p class="muted small" id="pub-status" aria-live="polite"></p>
   </section>
 
+  <!-- ===== PROJECTS ===== -->
   <section id="projects" aria-labelledby="h-projects">
-    <div class="sec-grid">
+    <div class="sec-head">
       <h2 id="h-projects">Selected projects</h2>
-      <div>
-        <article class="proj">
-          <figure><img src="images/web/landslide.jpg" width="1200" height="968" loading="lazy" alt="Workflow figure: landslide conditioning factors, CNN, DNN and LSTM ensemble, and road vulnerability index outputs"></figure>
-          <div>
-            <p class="label">Published 2026</p>
-            <h3>Landslide susceptibility and road vulnerability, Chittagong Hill Tracts</h3>
-            <p>An ensemble deep learning framework (CNN, DNN and LSTM) for landslide susceptibility mapping, with a new Road Vulnerability Index for roads exposed to landslide hazard.</p>
-            <p class="meta"><em>Geomatics, Natural Hazards and Risk</em></p>
-          </div>
-        </article>
-        <article class="proj">
-          <figure><img src="images/web/wildfire.jpg" width="712" height="997" loading="lazy" alt="Four wildfire susceptibility maps of California from different ensemble models"></figure>
-          <div>
-            <p class="label">Published 2025</p>
-            <h3>Wildfire susceptibility with deep and machine learning ensembles, California</h3>
-            <p>A comparison of ensemble deep learning and machine learning models for predicting wildfire susceptibility across California.</p>
-            <p class="meta"><em>GeoMatics</em>, 5(1)</p>
-          </div>
-        </article>
-        <article class="proj">
-          <figure><img src="images/web/rsei.jpg" width="693" height="721" loading="lazy" alt="Classified ecological quality maps of Chattogram, Surat and Nagpur from 2016 to 2024"></figure>
-          <div>
-            <p class="label">Published 2026</p>
-            <h3>Improved remote sensing ecological index for 100 South Asian cities</h3>
-            <p>An improved RSEI used to compare ecological quality in resilient and non-resilient cities across South Asia, as a benchmark for urban sustainability.</p>
-            <p class="meta"><em>Environmental Monitoring and Assessment</em>, 198, 309</p>
-          </div>
-        </article>
-        <article class="proj">
-          <figure><img src="images/web/bluespace.jpg" width="1200" height="852" loading="lazy" alt="Land cover classification maps from stacking-based fusion, showing waterbodies, built-up areas and vegetation"></figure>
-          <div>
-            <p class="label">Research Associate · Khulna University · Apr–Dec 2025</p>
-            <h3>Multi-sensor fusion for blue space detection</h3>
-            <p>A Sentinel-2 and Landsat fusion pipeline with drone-based co-registration to map water bodies, wetlands and canal networks at high resolution. Funded by the University Grants Commission.</p>
-          </div>
-        </article>
-        <article class="proj">
-          <figure><img src="images/web/lst.jpg" width="1021" height="379" loading="lazy" alt="Land cover maps of coastal Bangladesh for 2010, 2015 and 2020"></figure>
-          <div>
-            <p class="label">Under review</p>
-            <h3>Land cover change and land surface temperature, coastal Bangladesh</h3>
-            <p>Deep learning land cover classification combined with the Analytic Hierarchy Process to quantify how each land cover type contributes to rising land surface temperature.</p>
-            <p class="meta"><em>Environmental Monitoring and Assessment</em></p>
-          </div>
-        </article>
-        <article class="proj">
-          <figure><img src="images/web/traffic.jpg" width="1138" height="640" loading="lazy" alt="Street video frame with detected vehicles in bounding boxes and live counts of vehicles entering and leaving"></figure>
-          <div>
-            <p class="label">Bachelor's dissertation · CEGIS Sonagazi–Feni Master Plan</p>
-            <h3>Vehicle detection and tracking for traffic estimation</h3>
-            <p>A real-time deep learning pipeline that detects, tracks and counts vehicles from street video. Built for traffic estimation in Khulna, then used for traffic volume and road capacity analysis in the Sonagazi–Feni Master Plan with the Center for Environmental and Geographic Information Services.</p>
-            <p class="meta"><a href="https://github.com/niloybiswas190448/Vehicle_Detection_thesis">Code</a></p>
-          </div>
-        </article>
-        <article class="proj noimg">
-          <div>
-            <p class="label">Master's thesis · 2026</p>
-            <h3>Social welfare across public transport modes, Dhaka</h3>
-            <p>Discrete choice and optimisation models of bus, metro rail and informal transport in Dhaka, asking how fares affect equity, affordability and access for low-income commuters. Based on a stated-preference survey of more than 400 commuters, funded by a UGC Research Grant. Supervised by Prof. Md Ahsanul Kabir.</p>
-            <p class="meta"><a href="https://github.com/niloybiswas190448/Thesis">Code</a></p>
-          </div>
-        </article>
-      </div>
+      <p>Select a figure to enlarge it.</p>
+    </div>
+    <div class="projects">
+      <article class="card">
+        <button class="fig" type="button" data-full="images/web/landslide.jpg" aria-label="Enlarge figure: landslide susceptibility workflow"><img src="images/web/landslide.jpg" width="1200" height="968" loading="lazy" alt="Workflow figure: landslide conditioning factors, CNN, DNN and LSTM ensemble, and road vulnerability index outputs"><span class="zoom"><svg class="i"><use href="#i-zoom"/></svg>Enlarge</span></button>
+        <div class="body">
+          <p class="label">Published · 2026</p>
+          <h3>Landslide susceptibility and road vulnerability, Chittagong Hill Tracts</h3>
+          <p>An ensemble of CNN, DNN and LSTM models maps landslide susceptibility, and a new Road Vulnerability Index ranks the roads most exposed to it.</p>
+          <ul class="methods"><li>CNN</li><li>LSTM</li><li>Ensemble learning</li><li>Hot-spot analysis</li></ul>
+          <div class="foot"><a href="https://doi.org/10.1080/19475705.2026.2634207">Read the paper</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="images/web/wildfire.jpg" aria-label="Enlarge figure: California wildfire susceptibility maps"><img src="images/web/wildfire.jpg" width="712" height="997" loading="lazy" alt="Four wildfire susceptibility maps of California from different ensemble models"><span class="zoom"><svg class="i"><use href="#i-zoom"/></svg>Enlarge</span></button>
+        <div class="body">
+          <p class="label">Published · 2025</p>
+          <h3>Wildfire susceptibility with deep and machine learning ensembles, California</h3>
+          <p>A head-to-head comparison of deep learning and machine learning ensembles for predicting where wildfires are most likely across California.</p>
+          <ul class="methods"><li>Random forest</li><li>XGBoost</li><li>Machine learning ensemble</li><li>Deep learning ensemble</li></ul>
+          <div class="foot"><a href="https://doi.org/10.1016/j.geomat.2025.100081">Read the paper</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="images/web/rsei.jpg" aria-label="Enlarge figure: ecological quality maps"><img src="images/web/rsei.jpg" width="693" height="721" loading="lazy" alt="Classified ecological quality maps of Chattogram, Surat and Nagpur from 2016 to 2024"><span class="zoom"><svg class="i"><use href="#i-zoom"/></svg>Enlarge</span></button>
+        <div class="body">
+          <p class="label">Published · 2026</p>
+          <h3>Ecological quality of 100 South Asian cities</h3>
+          <p>An improved remote sensing ecological index (RSEI) compares resilient and non-resilient cities across South Asia from 2016 to 2024.</p>
+          <ul class="methods"><li>RSEI</li><li>Remote sensing</li><li>Urban sustainability</li></ul>
+          <div class="foot"><a href="https://doi.org/10.1007/s10661-026-15156-w">Read the paper</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="images/web/bluespace.jpg" aria-label="Enlarge figure: blue space fusion classification"><img src="images/web/bluespace.jpg" width="1200" height="852" loading="lazy" alt="Land cover classification maps from stacking-based fusion, showing waterbodies, built-up areas and vegetation"><span class="zoom"><svg class="i"><use href="#i-zoom"/></svg>Enlarge</span></button>
+        <div class="body">
+          <p class="label">Research Associate · UGC-funded · 2025</p>
+          <h3>Multi-sensor fusion for blue space detection</h3>
+          <p>Sentinel-2 and Landsat fusion with drone-based co-registration to map water bodies, wetlands and canals at high resolution in Khulna.</p>
+          <ul class="methods"><li>Sensor fusion</li><li>Stacking ensembles</li><li>UAV surveys</li></ul>
+          <div class="foot"><span class="muted">Systematic review under review</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="images/web/lst.jpg" aria-label="Enlarge figure: coastal land cover change maps"><img src="images/web/lst.jpg" width="1021" height="379" loading="lazy" alt="Land cover maps of coastal Bangladesh for 2010, 2015 and 2020"><span class="zoom"><svg class="i"><use href="#i-zoom"/></svg>Enlarge</span></button>
+        <div class="body">
+          <p class="label">Ministry of Science and Technology grant · 2024</p>
+          <h3>Land cover change and urban heat, coastal Bangladesh</h3>
+          <p>Deep learning land cover classification combined with the Analytic Hierarchy Process to measure how each land cover type adds to rising land surface temperature.</p>
+          <ul class="methods"><li>TensorFlow</li><li>AHP</li><li>Landsat / Sentinel</li></ul>
+          <div class="foot"><a href="https://doi.org/10.1007/s00704-025-05750-2">Related paper</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="images/web/traffic.jpg" aria-label="Enlarge figure: vehicle detection and counting"><img src="images/web/traffic.jpg" width="1138" height="640" loading="lazy" alt="Street video frame with detected vehicles in bounding boxes and live counts of vehicles entering and leaving"><span class="zoom"><svg class="i"><use href="#i-zoom"/></svg>Enlarge</span></button>
+        <div class="body">
+          <p class="label">Bachelor's dissertation · CEGIS</p>
+          <h3>Vehicle detection and tracking for traffic estimation</h3>
+          <p>A real-time pipeline that detects, tracks and counts vehicles from street video, later used for traffic volume and road capacity analysis in the Sonagazi–Feni Master Plan.</p>
+          <ul class="methods"><li>YOLO</li><li>ResNet101</li><li>DeepSORT</li></ul>
+          <div class="foot"><a href="https://github.com/niloybiswas190448/Vehicle_Detection_thesis"><svg class="i" style="vertical-align:-.15em"><use href="#i-code"/></svg> Code</a></div>
+        </div>
+      </article>
+      <article class="card wide">
+        <div class="note-col">
+          <p class="label">Master's thesis · 2026</p>
+          <div class="big">400+</div>
+          <p class="muted">commuters surveyed in Dhaka</p>
+          <p class="label">Funding</p>
+          <p class="muted" style="margin:0">UGC Research Grant, 2025</p>
+        </div>
+        <div class="body">
+          <h3>Social welfare across public transport modes, Dhaka</h3>
+          <p>How do fares, travel time and service quality shape who can use bus, metro rail and informal transport in Dhaka? Discrete choice and welfare-optimisation models estimated from a stated-preference survey, used to compare equity-sensitive fare and subsidy policies. Supervised by Prof. Md Ahsanul Kabir.</p>
+          <ul class="methods"><li>Multinomial / mixed logit</li><li>Willingness to pay</li><li>Welfare optimisation</li></ul>
+          <div class="foot"><a href="https://github.com/niloybiswas190448/Thesis"><svg class="i" style="vertical-align:-.15em"><use href="#i-code"/></svg> Code</a></div>
+        </div>
+      </article>
     </div>
   </section>
 
+  <!-- ===== DEMOS ===== -->
   <section id="demos" aria-labelledby="h-demos">
-    <div class="sec-grid">
+    <div class="sec-head">
       <h2 id="h-demos">Demos</h2>
-      <div class="clips">
-        <figure>
-          <video controls preload="none" width="1200" height="675" poster="images/web/poster-pothole.jpg">
-            <source src="videos/pathole.mp4" type="video/mp4">
-          </video>
-          <figcaption><strong>Pothole detection with YOLO11</strong><span class="small">Detection and segmentation of potholes in road images and video. <a href="https://github.com/niloybiswas190448/Pothole_Detection">Code</a> · 2:33</span></figcaption>
-        </figure>
-        <figure>
-          <video controls preload="none" width="1138" height="640" poster="images/web/poster-roadhazard.jpg">
-            <source src="videos/Roadhazard_vehicle%20detection.mp4" type="video/mp4">
-          </video>
-          <figcaption><strong>Road hazards and vehicles</strong><span class="small">The dissertation detection pipeline adapted to flag road-surface hazards alongside vehicles. 1:00</span></figcaption>
-        </figure>
-        <figure>
-          <video controls preload="none" width="1138" height="640" poster="images/web/poster-webgis.jpg">
-            <source src="videos/Webgis.mp4" type="video/mp4">
-          </video>
-          <figcaption><strong>WebGIS portal for the Chattogram Development Authority</strong><span class="small">Built during an internship at DatEx. 2:41</span></figcaption>
-        </figure>
-        <figure>
-          <video controls preload="none" width="1138" height="640" poster="images/web/poster-traffic.jpg">
-            <source src="videos/Deep%20Learning%20for%20Smart%20City%20Traffic%20Management.mp4" type="video/mp4">
-          </video>
-          <figcaption><strong>Vehicle detection and counting</strong><span class="small">An early run of the traffic counting tool on a Khulna street. 0:30</span></figcaption>
-        </figure>
-      </div>
+      <p>Short recordings of the tools running on real data.</p>
+    </div>
+    <div class="clips">
+      <figure>
+        <video controls preload="none" width="1200" height="675" poster="images/web/poster-pothole.jpg"><source src="videos/pathole.mp4" type="video/mp4"></video>
+        <figcaption><strong>Pothole detection with YOLO11</strong><span class="muted small">Detection and segmentation on road images and video · 2:33 · <a href="https://github.com/niloybiswas190448/Pothole_Detection">Code</a></span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" width="1138" height="640" poster="images/web/poster-roadhazard.jpg"><source src="videos/Roadhazard_vehicle%20detection.mp4" type="video/mp4"></video>
+        <figcaption><strong>Road hazards and vehicles</strong><span class="muted small">The dissertation pipeline adapted to flag road-surface hazards · 1:00</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" width="1138" height="640" poster="images/web/poster-webgis.jpg"><source src="videos/Webgis.mp4" type="video/mp4"></video>
+        <figcaption><strong>WebGIS portal, Chattogram Development Authority</strong><span class="muted small">Built during an internship at DatEx · 2:41</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" width="1138" height="640" poster="images/web/poster-traffic.jpg"><source src="videos/Deep%20Learning%20for%20Smart%20City%20Traffic%20Management.mp4" type="video/mp4"></video>
+        <figcaption><strong>Vehicle detection and counting</strong><span class="muted small">Early run of the traffic counting tool on a Khulna street · 0:30</span></figcaption>
+      </figure>
     </div>
   </section>
 
+  <!-- ===== EXPERIENCE ===== -->
   <section id="experience" aria-labelledby="h-exp">
-    <div class="sec-grid">
-      <h2 id="h-exp">Experience</h2>
+    <div class="sec-head"><h2 id="h-exp">Experience</h2></div>
+    <div class="cols">
       <div>
-      <h3 class="sub">Research</h3>
-      <ol class="tl">
-        <li><span class="when">Sep–Oct 2026</span><span>Assistant Data Analyst, SHIELD Project, JAAGO Foundation Trust (Khulna and Bagerhat). Endline survey design in KoboToolbox, enumerator training, FGDs and KIIs, data cleaning and indicator analysis.</span></li>
-        <li><span class="when">Feb–May 2026</span><span>Co-Researcher, <em>The People's Riverscape</em>, Center for Natural Resource Studies (CNRS), Sylhet. Oxfam / TROSA2: Rivers, Rights and Resilience, Ganges–Brahmaputra–Meghna Basin. Community surveys and stakeholder consultation in flood-prone riverine communities.</span></li>
-        <li><span class="when">Dec 2025–Feb 2026</span><span>Research Fellow, Cultural Adaptation and Linguistic Vulnerability, Prerona NGO (Satkhira and Khulna). Survey of 200 Munda respondents on Sadri-to-Bengali language shift in cyclone-prone Sundarbans communities.</span></li>
-        <li><span class="when">Apr–Dec 2025</span><span>Research Associate, Multi-Sensor Fusion Blue Space Detection, Khulna University (UGC-funded; PI: Dr. Kazi Saiful Islam). Sentinel-2 and Landsat fusion, drone surveys and co-registration pipelines.</span></li>
-        <li><span class="when">Jan–Apr 2025</span><span>Research Assistant, Geography of Housing Stress, Khulna City Corporation (PI: Dr. Kazi Saiful Islam). Multivariate spatial clustering of housing stress, with policy recommendations to Khulna City Corporation.</span></li>
-        <li><span class="when">Mar–Aug 2024</span><span>Research Assistant, LULC and LST Dynamics in Coastal Bangladesh (Ministry of Science and Technology Special Research Grant; PI: Dr. Kazi Saiful Islam). Deep learning land cover classification and AHP.</span></li>
-        <li><span class="when">2023–present</span><span>Researcher, Trans Geo Virtual Research Lab (TGVRL), Khulna University. Reinforcement learning for adaptive traffic signal control, road safety analysis and travel behaviour surveys.</span></li>
-      </ol>
-      <h3 class="sub" style="margin-top:2rem">Professional</h3>
-      <ol class="tl">
-        <li><span class="when">Mar–May 2024</span><span>Vehicle Detection Specialist, Center for Environmental and Geographic Information Services (CEGIS), Dhaka. YOLO + ResNet101 detection and tracking model for the Sonagazi–Feni Master Plan.</span></li>
-        <li><span class="when">Dec 2023–Jan 2024</span><span>GIS Intern, DatEx, Dhaka. WebGIS portal for the Chattogram Development Authority (Leaflet.js, OpenLayers) with location search and mouza-based printing.</span></li>
-      </ol>
+        <h3 class="sub">Research</h3>
+        <ol class="timeline">
+          <li><div class="when">Sep–Oct 2026</div><div class="what">Assistant Data Analyst</div><div class="where">SHIELD Project, JAAGO Foundation Trust · Khulna and Bagerhat</div><p class="desc">Endline questionnaires in KoboToolbox, enumerator training, FGDs and KIIs, data cleaning and indicator analysis.</p></li>
+          <li><div class="when">Feb–May 2026</div><div class="what">Co-Researcher, The People's Riverscape</div><div class="where">Center for Natural Resource Studies (CNRS), Sylhet · Oxfam / TROSA2</div><p class="desc">Community surveys and stakeholder consultation on river rights and climate resilience in flood-prone haor communities of the Ganges–Brahmaputra–Meghna Basin.</p></li>
+          <li><div class="when">Dec 2025–Feb 2026</div><div class="what">Research Fellow, Cultural Adaptation and Linguistic Vulnerability</div><div class="where">Prerona NGO · Satkhira and Khulna</div><p class="desc">Survey of 200 Munda respondents on Sadri-to-Bengali language shift in cyclone-prone Sundarbans communities.</p></li>
+          <li><div class="when">Apr–Dec 2025</div><div class="what">Research Associate, Multi-Sensor Fusion Blue Space Detection</div><div class="where">Khulna University · UGC-funded · PI: Dr. Kazi Saiful Islam</div><p class="desc">Sentinel-2 and Landsat fusion, drone survey campaigns and co-registration pipelines.</p></li>
+          <li><div class="when">Jan–Apr 2025</div><div class="what">Research Assistant, Geography of Housing Stress</div><div class="where">Khulna City Corporation · PI: Dr. Kazi Saiful Islam</div><p class="desc">K-means and DBSCAN clustering of housing stress, with policy recommendations to the City Corporation.</p></li>
+          <li><div class="when">Mar–Aug 2024</div><div class="what">Research Assistant, LULC and LST Dynamics</div><div class="where">Ministry of Science and Technology grant · PI: Dr. Kazi Saiful Islam</div><p class="desc">TensorFlow land cover classification and AHP for coastal Bangladesh.</p></li>
+          <li class="current"><div class="when">2023–present</div><div class="what">Researcher, Trans Geo Virtual Research Lab</div><div class="where">Khulna University</div><p class="desc">Reinforcement learning for adaptive traffic signals, road safety analysis and travel behaviour surveys.</p></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="sub">Professional</h3>
+        <ol class="timeline">
+          <li><div class="when">Mar–May 2024</div><div class="what">Vehicle Detection Specialist</div><div class="where">CEGIS, Dhaka</div><p class="desc">YOLO + ResNet101 detection and tracking for the Sonagazi–Feni Master Plan.</p></li>
+          <li><div class="when">Dec 2023–Jan 2024</div><div class="what">GIS Intern</div><div class="where">DatEx, Dhaka</div><p class="desc">WebGIS portal for the Chattogram Development Authority with location search and mouza-based printing.</p></li>
+        </ol>
+        <h3 class="sub" style="margin-top:1rem">Memberships and service</h3>
+        <ul class="plain">
+          <li>Bangladesh Institute of Planners (BIP), member <span>· 2025–</span></li>
+          <li>International Youth Change Maker, member <span>· 2022–</span></li>
+          <li>Come For Road Child, volunteer <span>· 2022–</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
+  <!-- ===== EDUCATION ===== -->
   <section id="education" aria-labelledby="h-edu">
-    <div class="sec-grid">
-      <h2 id="h-edu">Education</h2>
+    <div class="sec-head"><h2 id="h-edu">Education and skills</h2></div>
+    <div class="cols">
       <div>
         <div class="edu">
-          <p class="label">2024–2026</p>
-          <h3>Master of Urban and Rural Planning (MURP)</h3>
-          <p>Khulna University, Bangladesh · CGPA 3.53 / 4.00</p>
-          <p class="small">Thesis: <em>Modeling Social Welfare by Different Public Transport Modes in Dhaka City</em>. Supervisor: Prof. Md Ahsanul Kabir. Funded by a University Grants Commission (UGC) Research Grant, 2025.</p>
+          <p class="label">2024 – January 2026</p>
+          <h3>Master of Urban and Rural Planning</h3>
+          <p>Khulna University · CGPA 3.53 / 4.00</p>
+          <p class="muted">Thesis: <em>Modeling Social Welfare by Different Public Transport Modes in Dhaka City</em>. Supervisor: Prof. Md Ahsanul Kabir.</p>
         </div>
         <div class="edu">
-          <p class="label">2019–2023</p>
-          <h3>Bachelor of Urban and Rural Planning (BURP)</h3>
-          <p>Khulna University, Bangladesh</p>
-          <p class="small">Dissertation: <em>Developing a Deep Learning-Based Traffic Detection Tool for Efficient Traffic Estimation in Khulna City</em>.</p>
+          <p class="label">2019 – December 2023</p>
+          <h3>Bachelor of Urban and Rural Planning</h3>
+          <p>Khulna University</p>
+          <p class="muted">Dissertation: <em>Developing a Deep Learning-Based Traffic Detection Tool for Efficient Traffic Estimation in Khulna City</em>.</p>
         </div>
-        <p class="small">Languages: Bengali (native), English (IELTS 6.5 overall).</p>
+        <div class="grant">
+          <p class="label">Grant</p>
+          <p style="margin:0"><strong>UGC Research Grant</strong>, University Grants Commission, Bangladesh (2025). Competitive national grant funding the Master's thesis survey and modelling.</p>
+        </div>
+        <p class="muted small">Languages: Bengali (native) · English, professional proficiency (IELTS 6.5)</p>
       </div>
-    </div>
-  </section>
-
-  <section id="skills" aria-labelledby="h-skills">
-    <div class="sec-grid">
-      <h2 id="h-skills">Skills</h2>
-      <dl class="skills">
-        <dt>GIS and remote sensing</dt><dd>ArcGIS Pro, QGIS, PostGIS, Google Earth Engine, Leaflet, OpenLayers, Sentinel-2 / Landsat, SAR, drone (UAV) processing</dd>
-        <dt>Programming</dt><dd>Python (TensorFlow / Keras, GeoPandas, Rasterio, scikit-learn), R, JavaScript, SQL, MATLAB</dd>
-        <dt>Deep learning</dt><dd>YOLO, ResNet / VGG, semantic segmentation, LSTM time series, CA-ANN simulation</dd>
-        <dt>Statistics</dt><dd>Discrete choice modelling, structural equation modelling, AHP, multivariate spatial clustering, geostatistics (kriging, spatial autocorrelation), SPSS</dd>
-        <dt>Tools</dt><dd>KoboToolbox, Git / GitHub, AutoCAD, Adobe Photoshop, Adobe Illustrator</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section id="service" aria-labelledby="h-service">
-    <div class="sec-grid">
-      <h2 id="h-service">Service and training</h2>
-      <div class="two">
-        <div>
-          <h3 class="sub">Memberships and service</h3>
-          <ul class="plain">
-            <li>Member, Bangladesh Institute of Planners (BIP), 2025–</li>
-            <li>Member, International Youth Change Maker, 2022–</li>
-            <li>Volunteer, Come For Road Child, 2022–</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="sub">Certifications</h3>
-          <ul class="plain">
-            <li>Google Earth Engine, Khulna University (2024)</li>
-            <li>Reinforcement Learning: Beginner to Master, Udemy (2023)</li>
-            <li>Machine Learning for Spatial Analysis, Khulna University (2023)</li>
-            <li>Urban Climate Resilience, GIZ Bangladesh (2022)</li>
-            <li>Disaster Risk Management, Youth Nexus and American Corner Khulna (2022)</li>
-            <li>GIS Data Formats, Design and Quality; ArcGIS Online, UC Davis / Coursera (2020–2022)</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact" aria-labelledby="h-contact">
-    <div class="sec-grid">
-      <h2 id="h-contact">Contact</h2>
       <div>
-        <p class="lead">I welcome enquiries about doctoral positions and research collaboration on GeoAI, disaster risk and participatory planning.</p>
-        <dl>
-          <dt>Email</dt><dd><a href="mailto:niloyurp48@gmail.com">niloyurp48@gmail.com</a></dd>
-          <dt>Phone</dt><dd><a href="tel:+8801995015632">+880 1995-015632</a></dd>
-          <dt>Location</dt><dd>Khulna, Bangladesh</dd>
-          <dt>Profiles</dt><dd><a href="https://linkedin.com/in/niloybiswasurp">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Niloy-Biswas-2">ResearchGate</a> · <a href="https://github.com/niloybiswas190448">GitHub</a></dd>
+        <dl class="skills" style="grid-template-columns:minmax(0,1fr)">
+          <div><dt>GIS and remote sensing</dt><dd>ArcGIS Pro, QGIS, PostGIS, Google Earth Engine, Leaflet, OpenLayers, Sentinel-2, Landsat, SAR, UAV processing</dd></div>
+          <div><dt>Programming and deep learning</dt><dd>Python (TensorFlow, Keras, scikit-learn, GeoPandas, Rasterio), R, JavaScript, SQL, MATLAB · YOLO, ResNet, VGG, segmentation, LSTM, CA-ANN</dd></div>
+          <div><dt>Statistics</dt><dd>Discrete choice models, SEM, AHP, multivariate spatial clustering, kriging, spatial autocorrelation, SPSS</dd></div>
+          <div><dt>Fieldwork and tools</dt><dd>KoboToolbox, FGDs and KIIs, Git, AutoCAD, Photoshop, Illustrator</dd></div>
         </dl>
+        <h3 class="sub" style="margin-top:2rem">Training</h3>
+        <ul class="plain">
+          <li>Google Earth Engine, Khulna University <span>· 2024</span></li>
+          <li>Reinforcement Learning: Beginner to Master, Udemy <span>· 2023</span></li>
+          <li>Machine Learning for Spatial Analysis, Khulna University <span>· 2023</span></li>
+          <li>Urban Climate Resilience, GIZ Bangladesh <span>· 2022</span></li>
+          <li>Disaster Risk Management, Youth Nexus and American Corner Khulna <span>· 2022</span></li>
+          <li>GIS Data Formats, Design and Quality; ArcGIS Online, UC Davis / Coursera <span>· 2020–2022</span></li>
+        </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" aria-labelledby="h-contact">
+    <div class="contact-box">
+      <div>
+        <h2 id="h-contact">Get in touch</h2>
+        <p class="muted" style="max-width:32rem">I'm applying for PhD positions starting in Fall 2027 and welcome conversations about GeoAI, climate resilience, disaster risk and participatory planning.</p>
+        <a class="btn btn-primary" href="mailto:niloyurp48@gmail.com"><svg class="i"><use href="#i-mail"/></svg>niloyurp48@gmail.com</a>
+      </div>
+      <ul class="contact-list">
+        <li><span class="k">Phone</span><a href="tel:+8801995015632">+880 1995-015632</a></li>
+        <li><span class="k">LinkedIn</span><a href="https://linkedin.com/in/niloybiswasurp">niloybiswasurp</a></li>
+        <li><span class="k">Research</span><a href="https://www.researchgate.net/profile/Niloy-Biswas-2">ResearchGate</a></li>
+        <li><span class="k">Code</span><a href="https://github.com/niloybiswas190448">github.com/niloybiswas190448</a></li>
+        <li><span class="k">Based in</span><span>Khulna, Bangladesh</span></li>
+      </ul>
     </div>
   </section>
 
@@ -426,7 +591,77 @@ footer{border-top:1px solid var(--rule);padding:1.75rem 0 2.5rem;color:var(--fai
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Niloy Biswas · Last updated November 2026</div>
+  <div class="wrap">
+    <span>© 2026 Niloy Biswas · Updated November 2026</span>
+    <a href="#top">Back to top</a>
+  </div>
 </footer>
+
+<dialog class="lb" id="lb" aria-label="Enlarged figure">
+  <button class="close" type="button"><svg class="i"><use href="#i-x"/></svg>Close</button>
+  <img id="lb-img" src="" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script>
+(function(){
+  var head=document.getElementById('head');
+  var onScroll=function(){head.classList.toggle('scrolled',window.scrollY>8)};
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  // mobile menu
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  function setMenu(open){nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);btn.querySelector('use').setAttribute('href',open?'#i-x':'#i-menu');}
+  btn.addEventListener('click',function(){setMenu(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);btn.focus()}});
+
+  // active section
+  var links={};nav.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var ids=['research','publications','projects','demos','experience','education','contact'];
+  var map={demos:'projects'};
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id=map[en.target.id]||en.target.id;
+          Object.values(links).forEach(function(a){a.removeAttribute('aria-current')});
+          if(links[id])links[id].setAttribute('aria-current','true');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
+
+  // publication filters
+  var fbtns=document.querySelectorAll('.filters button'),status=document.getElementById('pub-status');
+  fbtns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f;
+    fbtns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var shown=0;
+    document.querySelectorAll('.pubgroup').forEach(function(g){
+      var any=0;
+      g.querySelectorAll('.pub').forEach(function(p){
+        var ok=f==='all'||f===g.dataset.g||(f==='first'&&p.hasAttribute('data-first'));
+        p.hidden=!ok;if(ok){any++;shown++}
+      });
+      g.hidden=!any;
+    });
+    status.textContent=f==='all'?'':'Showing '+shown+' of 16 items.';
+  })});
+
+  // lightbox
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap'),opener=null;
+  if(typeof lb.showModal==='function'){
+    document.querySelectorAll('.fig').forEach(function(f){f.addEventListener('click',function(){
+      var img=f.querySelector('img');opener=f;
+      lbImg.src=f.dataset.full;lbImg.alt=img.alt;lbCap.textContent=img.alt;lb.showModal();
+    })});
+    lb.querySelector('.close').addEventListener('click',function(){lb.close()});
+    lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+    lb.addEventListener('close',function(){if(opener)opener.focus()});
+  }
+})();
+</script>
 </body>
 </html>
